@@ -1,0 +1,180 @@
+/*==================================================
+ACCORDION
+==================================================*/
+
+.emu-accordion {
+    margin-bottom: 15px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: #fff;
+}
+
+.emu-accordion-header {
+    width: 100%;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: .3s;
+}
+
+.emu-accordion-header:hover {
+    background: #fafafa;
+}
+
+.emu-accordion-header.active {
+    background: #f9ecec;
+    color: var(--primary);
+}
+
+.accordion-arrow {
+    transition: .3s;
+}
+
+.emu-accordion-header.active .accordion-arrow {
+    transform: rotate(180deg);
+}
+
+.emu-accordion-body {
+    display: none;
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+}
+
+.emu-accordion-body.show {
+    display: block;
+}
+
+
+/*==================================================
+PAGINATION
+==================================================*/
+
+.emu-pagination {
+    margin-top: 40px;
+}
+
+.emu-pagination ul {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+}
+
+.emu-pagination a {
+    display: flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--shadow);
+    color: var(--text);
+    font-weight: 600;
+}
+
+.emu-pagination a.active {
+    background: var(--primary);
+    color: #fff;
+}
+
+
+/*==================================================
+PAGINATION
+==================================================*/
+
+.emu-pagination {
+    margin-top: 40px;
+}
+
+.emu-pagination ul {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+}
+
+.emu-pagination a {
+    display: flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--shadow);
+    color: var(--text);
+    font-weight: 600;
+}
+
+.emu-pagination a.active {
+    background: var(--primary);
+    color: #fff;
+}
+
+
+/*==================================================
+TABS
+==================================================*/
+
+.emu-tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.emu-tab {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 30px;
+    background: #ececec;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.emu-tab.active {
+    background: var(--primary);
+    color: #fff;
+}
+
+
+/*==================================================
+SIDEBAR
+==================================================*/
+
+.emu-sidebar {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.emu-sidebar li {
+    margin-bottom: 10px;
+}
+
+.emu-sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--shadow);
+}
+
+.emu-sidebar a.active {
+    background: var(--primary);
+    color: #fff;
+}

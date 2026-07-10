@@ -1,0 +1,25 @@
+.auth-wrapper {
+    background: #f5f7fa;
+}
+
+.auth-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.auth-banner {
+    background: linear-gradient(135deg, #9d0b03, #d61a0f);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    height: 100%;
+}
+
+.auth-header h2 {
+    font-weight: 700;
+    color: var(--primary);
+}

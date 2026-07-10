@@ -1,0 +1,23 @@
+/* ==========================================================
+EMPTY STATE
+========================================================== */
+
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.empty-state i {
+    font-size: 70px;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.empty-state h4 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: var(--text-light);
+}

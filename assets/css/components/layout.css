@@ -1,0 +1,83 @@
+/* ==========================================================
+BREADCRUMB
+========================================================== */
+
+.emu-breadcrumb {
+    margin-bottom: 30px;
+}
+
+.emu-breadcrumb ol {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap;
+}
+
+.emu-breadcrumb li {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.emu-breadcrumb li:not(:last-child)::after {
+    content: "/";
+    margin-left: 10px;
+    color: #bbb;
+}
+
+.emu-breadcrumb a {
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.emu-breadcrumb span {
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+SECTION TITLE
+========================================================== */
+
+.section-title {
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--text-light);
+    margin: 0;
+}
+
+
+/* ==========================================================
+PAGE HEADER
+========================================================== */
+
+.page-header {
+    padding: 70px 0 35px;
+}
+
+.page-header h1 {
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    font-size: 17px;
+    color: var(--text-light);
+    margin: 0;
+    max-width: 700px;
+}

@@ -1,0 +1,190 @@
+/* ==========================================================
+SEARCH BOX
+========================================================== */
+
+.search-box {
+    margin-bottom: 30px;
+}
+
+.search-box .input-group-text {
+    background: #fff;
+    border-right: none;
+}
+
+.search-box .form-control {
+    border-left: none;
+    padding: 12px;
+}
+
+.search-box .form-control:focus {
+    box-shadow: none;
+}
+
+
+/*==================================================
+BUTTON
+==================================================*/
+
+.emu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: .3s;
+    text-decoration: none;
+}
+
+.emu-btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.emu-btn-primary:hover {
+    background: var(--primary-hover);
+    color: #fff;
+}
+
+.emu-btn-outline {
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    background: #fff;
+}
+
+.emu-btn-outline:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.emu-btn-sm {
+    padding: 8px 15px;
+    font-size: 14px;
+}
+
+.emu-btn-lg {
+    padding: 15px 28px;
+    font-size: 18px;
+}
+
+
+/*==================================================
+INPUT
+==================================================*/
+
+.emu-form-group {
+    margin-bottom: 20px;
+}
+
+.emu-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.emu-input {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: .3s;
+}
+
+.emu-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(157, 11, 3, .15);
+}
+
+
+/*==================================================
+TEXTAREA
+==================================================*/
+
+textarea.emu-input {
+    resize: vertical;
+    min-height: 120px;
+}
+
+
+/*==================================================
+CHECKBOX
+==================================================*/
+
+.emu-checkbox {
+    margin-bottom: 15px;
+}
+
+.emu-checkbox label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.emu-checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+}
+
+
+/*==================================================
+RADIO
+==================================================*/
+
+.emu-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.emu-radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.emu-radio-group input {
+    accent-color: var(--primary);
+}
+
+
+/*==================================================
+PASSWORD
+==================================================*/
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--text-light);
+}
+
+
+/*==================================================
+FORM GROUP
+==================================================*/
+
+.emu-form-section {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.emu-form-section h5 {
+    margin-bottom: 20px;
+    font-weight: 700;
+}
