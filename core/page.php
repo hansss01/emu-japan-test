@@ -2,25 +2,16 @@
 
 class Page
 {
-    public static function render(array $config): void
+    public static function render(array $config = [])
     {
-        // Metadata halaman
-        $GLOBALS['pageTitle'] = $config['title'] ?? 'EMU Japan';
+        $pageTitle = $config['title'] ?? 'EMU Japan';
 
-        $GLOBALS['pageDescription'] = $config['description'] ?? '';
-
-        $GLOBALS['pageHeading'] = $config['heading'] ?? '';
-
-        // Data untuk template
         if (!empty($config['data'])) {
 
             extract($config['data']);
 
         }
 
-        // Template
-        $template = $config['template'] ?? 'base.php';
-
-        include template($template);
+        Template::render($config['template'], get_defined_vars());
     }
 }

@@ -2,8 +2,8 @@
 
 class View
 {
-    public static function page($page)
+    public static function make($template, $data = [])
     {
-        include ROOT_PATH . '/pages/' . $page;
+        Template::render($template, $data);
     }
 }

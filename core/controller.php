@@ -2,10 +2,32 @@
 
 class Controller
 {
-    protected function render($template, $data = [])
+    /**
+     * Render View
+     */
+    protected function view($template, $data = [])
     {
-        extract($data);
+        View::make($template, $data);
+    }
 
-        include template($template);
+    /**
+     * Redirect
+     */
+    protected function redirect($url)
+    {
+        header("Location: " . BASE_URL . ltrim($url, '/'));
+        exit;
+    }
+
+    /**
+     * JSON Response
+     */
+    protected function json($data)
+    {
+        header('Content-Type: application/json');
+
+        echo json_encode($data);
+
+        exit;
     }
 }

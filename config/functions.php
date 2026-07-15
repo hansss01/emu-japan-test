@@ -152,3 +152,14 @@ function data($path)
 {
     return ROOT_PATH . '/includes/data/' . ltrim($path, '/');
 }
+
+/**
+ * =====================================================
+ * URL Helper
+ * =====================================================
+ */
+
+function url(string $path = ''): string
+{
+    return BASE_URL . ltrim($path, '/');
+}

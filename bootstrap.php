@@ -45,5 +45,3 @@ spl_autoload_register(function ($class) {
     }
 
 });
-
-require ROOT_PATH . '/routes.php';

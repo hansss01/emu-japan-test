@@ -1,27 +1,14 @@
 <?php
 
-class loader
+class Loader
 {
-
-    public static function component($name)
+    public static function component($component, $data = [])
     {
-
-        include component($name);
-
+        Component::render($component, $data);
     }
 
-    public static function template($name)
+    public static function template($template, $data = [])
     {
-
-        include template($name);
-
+        Template::render($template, $data);
     }
-
-    public static function home($name)
-    {
-
-        include home($name);
-
-    }
-
 }
