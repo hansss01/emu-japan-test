@@ -4,59 +4,47 @@ class Validator
 {
     private array $errors = [];
 
-    /**
-     * Required
-     */
-    public function required($field, $value)
+    public function required(string $field, $value)
     {
-        if (trim($value) === '') {
-
-            $this->errors[$field] = "$field wajib diisi.";
-
+        if (empty($value)) {
+            $this->errors[$field] = "Field {$field} wajib diisi.";
         }
 
         return $this;
     }
 
-    /**
-     * Email
-     */
-    public function email($field, $value)
+    public function email(string $field, $value)
     {
         if (!filter_var($value, FILTER_VALIDATE_EMAIL)) {
-
-            $this->errors[$field] = "Format email tidak valid.";
-
+            $this->errors[$field] = "Email tidak valid.";
         }
 
         return $this;
     }
 
-    /**
-     * Min Length
-     */
-    public function min($field, $value, $length)
+    public function min(string $field, $value, int $length)
     {
         if (strlen($value) < $length) {
-
-            $this->errors[$field] = "$field minimal $length karakter.";
-
+            $this->errors[$field] = "{$field} minimal {$length} karakter.";
         }
 
         return $this;
     }
 
-    /**
-     * Check
-     */
-    public function passes()
+    public function max(string $field, $value, int $length)
     {
-        return empty($this->errors);
+        if (strlen($value) > $length) {
+            $this->errors[$field] = "{$field} maksimal {$length} karakter.";
+        }
+
+        return $this;
     }
 
-    /**
-     * Errors
-     */
+    public function fails()
+    {
+        return !empty($this->errors);
+    }
+
     public function errors()
     {
         return $this->errors;

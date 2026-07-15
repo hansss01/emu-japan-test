@@ -2,13 +2,35 @@
 
 class Loader
 {
-    public static function component($component, $data = [])
+    /**
+     * Load Template
+     */
+    public static function template(string $file)
     {
-        Component::render($component, $data);
+        include template($file);
     }
 
-    public static function template($template, $data = [])
+    /**
+     * Load Component
+     */
+    public static function component(string $file)
     {
-        Template::render($template, $data);
+        include component($file);
+    }
+
+    /**
+     * Load Data
+     */
+    public static function data(string $file)
+    {
+        include data($file);
+    }
+
+    /**
+     * Load Layout
+     */
+    public static function layout(string $file)
+    {
+        include layout($file);
     }
 }

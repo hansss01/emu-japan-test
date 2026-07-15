@@ -2,8 +2,10 @@
 
 class View
 {
-    public static function make($template, $data = [])
+    public static function render(string $template, array $data = [])
     {
-        Template::render($template, $data);
+        extract($data);
+
+        include template($template . '.php');
     }
 }

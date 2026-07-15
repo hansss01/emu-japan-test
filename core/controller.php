@@ -1,33 +1,44 @@
 <?php
 
-class Controller
+abstract class Controller
 {
     /**
-     * Render View
+     * Render Template
      */
-    protected function view($template, $data = [])
+    protected function render(string $template, array $data = [])
     {
-        View::make($template, $data);
+        View::render($template, $data);
+    }
+
+    /**
+     * Load Model
+     */
+    protected function model(string $model)
+    {
+        return new $model();
     }
 
     /**
      * Redirect
      */
-    protected function redirect($url)
+    protected function redirect(string $url)
     {
-        header("Location: " . BASE_URL . ltrim($url, '/'));
-        exit;
+        Router::redirect($url);
     }
 
     /**
-     * JSON Response
+     * Request
      */
-    protected function json($data)
+    protected function request()
     {
-        header('Content-Type: application/json');
+        return new Request();
+    }
 
-        echo json_encode($data);
-
-        exit;
+    /**
+     * Response
+     */
+    protected function response()
+    {
+        return new Response();
     }
 }

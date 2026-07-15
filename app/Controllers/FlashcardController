@@ -1,0 +1,13 @@
+<?php
+
+class FlashcardController extends Controller
+{
+    public function index()
+    {
+        $this->render('list', [
+
+            'pageTitle' => 'Flashcard'
+
+        ]);
+    }
+}

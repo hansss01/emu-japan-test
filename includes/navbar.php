@@ -43,86 +43,90 @@
 
     <div class="offcanvas-body">
 
-        <ul class="navbar-menu">
+<ul class="navbar-menu">
 
-            <li>
-            <a href="<?= BASE_URL ?>?page=materials">
-    <i class="bi bi-book"></i>
-    <span>Materi</span>
-</a>
-            </li>
+    <li>
+        <a href="<?= url() ?>">
+            <i class="bi bi-house"></i>
+            <span>Home</span>
+        </a>
+    </li>
 
-            <li>
-            <a href="<?= BASE_URL ?>?page=quiz">
-    <i class="bi bi-patch-question"></i>
-    <span>Quiz</span>
-</a>
-            </li>
+    <li>
+        <a href="<?= url('materials') ?>">
+            <i class="bi bi-book"></i>
+            <span>Materi</span>
+        </a>
+    </li>
 
+    <li>
+        <a href="<?= url('quiz') ?>">
+            <i class="bi bi-patch-question"></i>
+            <span>Quiz</span>
+        </a>
+    </li>
 
-            <li>
-            <a href="<?= BASE_URL ?>?page=materials">
-    <i class="bi bi-book"></i>
-    <span>Materi</span>
-</a>
-            </li>
+    <li>
+        <a href="<?= url('flashcard') ?>">
+            <i class="bi bi-layers"></i>
+            <span>Flashcard</span>
+        </a>
+    </li>
 
-            <li>
-            <a href="<?= BASE_URL ?>?page=flashcard">
-    <i class="bi bi-layers"></i>
-    <span>Flashcard</span>
-</a>
-            </li>
+    <li>
+        <a href="<?= url('dictionary') ?>">
+            <i class="bi bi-translate"></i>
+            <span>Dictionary</span>
+        </a>
+    </li>
 
-            <li>
-            <a href="<?= BASE_URL ?>?page=dictionary">
-    <i class="bi bi-translate"></i>
-    <span>Dictionary</span>
-</a>
-            </li>
+    <li>
+        <a href="<?= url('conversation') ?>">
+            <i class="bi bi-chat-dots"></i>
+            <span>Percakapan</span>
+        </a>
+    </li>
 
-            <li>
-            <a href="<?= BASE_URL ?>?page=faq">
-    <i class="bi bi-question-circle"></i>
-    <span>FAQ</span>
-</a>
-        
+    <li>
+        <a href="<?= url('faq') ?>">
+            <i class="bi bi-question-circle"></i>
+            <span>FAQ</span>
+        </a>
+    </li>
 
-            </li>
+</ul>
 
-        </ul>
+<hr>
 
-        <hr>
+<?php if (isLoggedIn()) : ?>
 
-        <?php if(isLoggedIn()) : ?>
+    <a
+        href="<?= url('profile') ?>"
+        class="btn btn-primary w-100 mb-2">
 
-            <a
-            href="<?= BASE_URL ?>?page=profile""
-                class="btn btn-primary w-100 mb-2">
+        Profil
 
-                Profil
+    </a>
 
-            </a>
+    <a
+        href="<?= url('logout') ?>"
+        class="btn btn-outline-danger w-100">
 
-            <a
-                href="<?= BASE_URL; ?>logout.php"
-                class="btn btn-outline-danger w-100">
+        Logout
 
-                Logout
+    </a>
 
-            </a>
+<?php else : ?>
 
-        <?php else : ?>
+    <a
+        href="<?= url('login') ?>"
+        class="btn btn-primary w-100">
 
-            <a
-            href="<?= BASE_URL ?>?page=login"
-                class="btn btn-primary w-100">
+        Login
 
-                Login
+    </a>
 
-            </a>
-
-        <?php endif; ?>
+<?php endif; ?>
 
     </div>
 

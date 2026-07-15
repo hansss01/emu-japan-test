@@ -24,7 +24,7 @@
 
             <div class="col-lg-6">
 
-                <a href="<?= BASE_URL ?>?page=hiragana" class="dashboard-card">
+            <a href="<?= url('hiragana') ?>" class="dashboard-card">
 
                     <div class="dashboard-icon">
 
@@ -54,7 +54,7 @@
 
             <div class="col-lg-6">
 
-                <a href="<?= BASE_URL ?>?page=katakana" class="dashboard-card">
+            <a href="<?= url('katakana') ?>"class="dashboard-card">
 
                     <div class="dashboard-icon">
 
@@ -90,7 +90,7 @@
 
             <div class="col-lg-6">
 
-                <a href="<?= BASE_URL ?>?page=materials" class="dashboard-card dashboard-large">
+            <a href="<?= url('materials') ?>" class="dashboard-card dashboard-large">
 
                     <div class="dashboard-icon">
 
@@ -125,7 +125,7 @@ Percakapan dan latihan. <br>
 
                     <div class="col-12">
 
-                        <a href="<?= BASE_URL ?>?page=dictionary"class="dashboard-card dashboard-small">
+                    <a href="<?= url('dictionary') ?>"class="dashboard-card dashboard-small">
 
                             <div class="dashboard-icon">
 
@@ -152,7 +152,7 @@ Percakapan dan latihan. <br>
 
                     <div class="col-12">
 
-                        <a href="<?= BASE_URL ?>?page=flashcard"" class="dashboard-card">
+                    <a href="<?= url('flashcard') ?>" class="dashboard-card">
 
                             <div class="dashboard-icon">
 
@@ -189,7 +189,7 @@ Percakapan dan latihan. <br>
 
             <div class="col-lg-6">
 
-                <a href="<?= BASE_URL ?>?page=quiz" class="dashboard-card">
+            <a href="<?= url('quiz') ?>" class="dashboard-card">
 
                     <div class="dashboard-icon">
 
@@ -216,7 +216,7 @@ Percakapan dan latihan. <br>
 
             <div class="col-lg-6">
 
-                <a href="<?= BASE_URL ?>?page=conversation" class="dashboard-card">
+            <a href="<?= url('conversation') ?>" class="dashboard-card">
 
                     <div class="dashboard-icon">
 

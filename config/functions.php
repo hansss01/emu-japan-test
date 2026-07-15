@@ -163,3 +163,29 @@ function url(string $path = ''): string
 {
     return BASE_URL . ltrim($path, '/');
 }
+
+/**
+ * ==================================================
+ * Load Model
+ * ==================================================
+ */
+
+ 
+function model(string $name)
+{
+    $baseModel = ROOT_PATH . '/app/Models/Model.php';
+    $modelFile = ROOT_PATH . '/app/Models/' . $name . '.php';
+
+    if (!file_exists($baseModel)) {
+        die("Base Model tidak ditemukan.");
+    }
+
+    if (!file_exists($modelFile)) {
+        die("Model '{$name}' tidak ditemukan.");
+    }
+
+    require_once $baseModel;
+    require_once $modelFile;
+
+    return new $name();
+}
