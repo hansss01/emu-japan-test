@@ -2,20 +2,13 @@
 
 class Response
 {
-    /**
-     * Redirect
-     */
-    public static function redirect($url)
+    public static function redirect(string $url)
     {
-        header("Location: " . BASE_URL . ltrim($url,'/'));
-
+        header("Location: " . url($url));
         exit;
     }
 
-    /**
-     * JSON
-     */
-    public static function json($data)
+    public static function json(array $data)
     {
         header('Content-Type: application/json');
 
@@ -24,10 +17,14 @@ class Response
         exit;
     }
 
-    /**
-     * Status Code
-     */
-    public static function status($code)
+    public static function back()
+    {
+        header("Location: " . $_SERVER['HTTP_REFERER']);
+
+        exit;
+    }
+
+    public static function code(int $code)
     {
         http_response_code($code);
     }

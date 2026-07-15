@@ -26,6 +26,7 @@ if (!isset($pageTitle)) {
 <link rel="stylesheet" href="<?= asset('css/modal.css'); ?>">
 <link rel="stylesheet" href="<?= asset('css/dashboard.css'); ?>">
 <link rel="stylesheet" href="<?= asset('css/responsive.css'); ?>">
+<link rel="stylesheet" href="<?= asset('css/templates/list.css') ?>">
     <link rel="stylesheet"
           href="<?= BASE_URL ?>assets/bootstrap/css/bootstrap.min.css">
 

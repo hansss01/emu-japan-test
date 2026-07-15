@@ -1,3 +1,5 @@
 <?php
 
-(new MaterialController())->index();
+$controller = new MaterialController();
+
+$controller->index();

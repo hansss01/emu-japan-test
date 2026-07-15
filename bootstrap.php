@@ -7,21 +7,18 @@
  * ============================================
  */
 
+
 define('ROOT_PATH', __DIR__);
+
 require_once ROOT_PATH . '/config/config.php';
 require_once ROOT_PATH . '/config/app.php';
 require_once ROOT_PATH . '/config/session.php';
 require_once ROOT_PATH . '/config/database.php';
 require_once ROOT_PATH . '/config/functions.php';
-/*
-|--------------------------------------------------------------------------
-| Autoload Core
-|--------------------------------------------------------------------------
-*/
 
 spl_autoload_register(function ($class) {
 
-    $directories = [
+    $folders = [
 
         ROOT_PATH . '/core/',
         ROOT_PATH . '/app/Controllers/',
@@ -29,9 +26,9 @@ spl_autoload_register(function ($class) {
 
     ];
 
-    foreach ($directories as $dir) {
+    foreach ($folders as $folder) {
 
-        $file = $dir . $class . '.php';
+        $file = $folder . $class . '.php';
 
         if (file_exists($file)) {
 

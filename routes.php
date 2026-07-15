@@ -19,3 +19,8 @@ Router::get('login', 'pages/auth/login.php');
 Router::get('register', 'pages/auth/register.php');
 
 Router::get('profile', 'pages/auth/profile.php');
+
+Router::get(
+    'materials/{slug}',
+    'pages/materials/show.php'
+);
