@@ -1,3 +1,4 @@
 <?php
 
-(new ConversationController())->index();
+$controller = new ConversationController();
+$controller->index();

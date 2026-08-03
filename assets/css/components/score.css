@@ -1,0 +1,79 @@
+/* =======================================================
+   SCORE BADGE UNIVERSAL
+======================================================= */
+
+.score-badge {
+    min-width: 72px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: .85rem;
+    border-radius: 999px;
+}
+
+
+/* 100 */
+
+.score-blue {
+    background: #0d6efd;
+    color: #fff;
+}
+
+
+/* 80-99 */
+
+.score-green {
+    background: #198754;
+    color: #fff;
+}
+
+
+/* 70-79 */
+
+.score-yellow {
+    background: #ffc107;
+    color: #212529;
+}
+
+
+/* 60-69 */
+
+.score-orange {
+    background: #fd7e14;
+    color: #fff;
+}
+
+
+/* 0-59 */
+
+.score-red {
+    background: #dc3545;
+    color: #fff;
+}
+
+.score-blue {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.score-green {
+    background: #198754;
+    color: #fff;
+}
+
+.score-yellow {
+    background: #ffc107;
+    color: #212529;
+}
+
+.score-orange {
+    background: #fd7e14;
+    color: #fff;
+}
+
+.score-red {
+    background: #dc3545;
+    color: #fff;
+}

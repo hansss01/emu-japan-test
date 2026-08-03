@@ -2,12 +2,25 @@
 
 class ConversationController extends Controller
 {
+    private ConversationModel $conversationModel;
+
+    public function __construct()
+    {
+        $this->conversationModel = model('ConversationModel');
+    }
+
     public function index()
     {
-        $this->render('list', [
+        $pageTitle = "Percakapan";
 
-            'pageTitle' => 'Conversation'
+        $categories = $this->conversationModel->getConversationTree();
 
+        $overall = $this->conversationModel->overallProgress();
+
+        $this->render('conversation', [
+            'pageTitle'  => $pageTitle,
+            'categories' => $categories,
+            'overall'    => $overall
         ]);
     }
 }

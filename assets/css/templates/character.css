@@ -1,0 +1,154 @@
+/* ==========================================
+   CHARACTER / KANA MODULE STYLING
+   ========================================== */
+
+.character-table-container {
+    width: 100%;
+}
+
+
+/* KARTU BASE HURUF (PUTIH) */
+
+.character-card {
+    background: #ffffff !important;
+    border-radius: 16px !important;
+    border: 1.5px solid #e9ecef !important;
+    padding: 16px 8px !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.03) !important;
+    user-select: none !important;
+}
+
+.js-char-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 10px 20px rgba(157, 11, 3, 0.12) !important;
+    border-color: #9d0b03 !important;
+}
+
+.js-char-card:active {
+    transform: scale(0.97) !important;
+}
+
+
+/* KARTU BARIS (BOX MERAH, FONT PUTIH, TIDAK BISA DIKLIK) */
+
+.character-card-header {
+    background: linear-gradient(135deg, #9d0b03 0%, #c9180e 100%) !important;
+    border: 1.5px solid #9d0b03 !important;
+    border-radius: 16px !important;
+    padding: 16px 8px !important;
+    text-align: center !important;
+    color: #ffffff !important;
+    cursor: default !important;
+    pointer-events: none !important;
+    /* Terkunci penuh: Mencegah efek klik/hover/modal */
+    user-select: none !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-shadow: 0 4px 12px rgba(157, 11, 3, 0.25) !important;
+}
+
+.character-card-header .header-label {
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.5px !important;
+    opacity: 0.9 !important;
+    text-transform: uppercase !important;
+    color: #ffffff !important;
+}
+
+.character-card-header .header-title {
+    font-size: 1.25rem !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    margin-top: 2px !important;
+    color: #ffffff !important;
+}
+
+
+/* TYPOGRAPHY KARTU HURUF */
+
+.character-jp {
+    font-size: 52px !important;
+    font-weight: 800 !important;
+    color: #212529 !important;
+    line-height: 1.1 !important;
+}
+
+.character-romaji {
+    font-size: 20px !important;
+    color: #9d0b03 !important;
+    margin-top: 4px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+}
+
+
+/* ==========================================
+   MODAL DETAIL
+   ========================================== */
+
+.char-display-box {
+    background: linear-gradient(180deg, #fdfbfb 0%, #f8f9fa 100%);
+    border: 1px solid #e9ecef;
+}
+
+.char-main-text {
+    font-size: 110px !important;
+    font-weight: 800 !important;
+    color: #9d0b03 !important;
+    line-height: 1 !important;
+    margin-bottom: 0 !important;
+    text-shadow: 0 5px 15px rgba(157, 11, 3, 0.15) !important;
+}
+
+.char-romaji-text {
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    color: #212529 !important;
+    text-transform: lowercase !important;
+    letter-spacing: 1px !important;
+}
+
+.example-card {
+    background: #ffffff !important;
+    border-left: 4px solid #9d0b03 !important;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN (3-3-3 MOBILE GRID)
+   ========================================== */
+
+@media (max-width: 767.98px) {
+    .character-jp {
+        font-size: 38px !important;
+    }
+    .character-romaji {
+        font-size: 16px !important;
+    }
+    .character-card,
+    .character-card-header {
+        padding: 12px 4px !important;
+        border-radius: 12px !important;
+    }
+    .character-card-header .header-title {
+        font-size: 1rem !important;
+    }
+    .char-main-text {
+        font-size: 80px !important;
+    }
+    .char-romaji-text {
+        font-size: 22px !important;
+    }
+}

@@ -1,3 +1,4 @@
 <?php
 
-(new QuizController())->index();
+$controller = new QuizController();
+$controller->index();

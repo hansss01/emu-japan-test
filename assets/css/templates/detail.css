@@ -17,3 +17,34 @@
     position: sticky;
     top: 90px;
 }
+
+.material-header {
+    margin-bottom: 40px;
+}
+
+.material-header h1 {
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.material-section {
+    margin-bottom: 45px;
+}
+
+.material-section h3 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #9d0b03;
+}
+
+.material-section p {
+    font-size: 18px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+.material-section img {
+    width: 100%;
+    border-radius: 16px;
+}

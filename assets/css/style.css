@@ -2,37 +2,12 @@
    EMU Japan Web
    Global Stylesheet
    Author : Raihan
-   Version : 1.0
+   Version : 1.1
 ========================================================== */
 
 
-/* Global */
-
-@import url('components/layout.css');
-@import url('components/cards.css');
-@import url('components/form.css');
-@import url('components/navigation.css');
-@import url('components/feedback.css');
-@import url('components/modal.css');
-@import url('components/utilities.css');
-
-/* Pages */
-
-@import url('pages/home.css');
-@import url('pages/materials.css');
-@import url('pages/quiz.css');
-@import url('pages/dictionary.css');
-@import url('pages/flashcard.css');
-@import url('pages/profile.css');
-@import url('pages/auth.css');
-@import url("templates/detail.css");
-@import url("templates/list.css");
-@import url("templates/auth.css");
-@import url("templates/admin.css");
-@import url("templates/error.css");
-
 /* ==========================================================
-   FONT
+   FONT IMPORTS
 ========================================================== */
 
 @font-face {
@@ -61,7 +36,7 @@
 
 
 /* ==========================================================
-   ROOT
+   ROOT VARIABLES
 ========================================================== */
 
 :root {
@@ -109,6 +84,11 @@ img {
     height: auto;
 }
 
+
+/* ==========================================================
+   COMPONENTS & UTILITIES
+========================================================== */
+
 .btn-primary {
     background: var(--primary);
     border: none;
@@ -145,6 +125,9 @@ section {
 .bg-primary {
     background: var(--primary)!important;
 }
+
+
+/* Scrollbar Custom */
 
 ::-webkit-scrollbar {
     width: 8px;
@@ -260,7 +243,7 @@ section {
 
 
 /* ==========================================================
-   HERO
+   HERO SECTION
 ========================================================== */
 
 .hero-section {
@@ -299,228 +282,4 @@ section {
 
 .hero-image {
     max-width: 480px;
-}
-
-
-/* ==========================================================
-   DASHBOARD MENU
-========================================================== */
-
-.dashboard-menu {
-    padding: 50px 0;
-}
-
-.dashboard-heading {
-    margin-bottom: 35px;
-}
-
-.dashboard-heading h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 10px;
-}
-
-.dashboard-heading p {
-    color: var(--text-light);
-    margin-bottom: 0;
-}
-
-
-/* ==========================================================
-   DASHBOARD CARD
-========================================================== */
-
-.dashboard-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 24px;
-    min-height: 150px;
-    color: var(--text);
-    transition: all .3s ease;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, .05);
-}
-
-.dashboard-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, .12);
-    border-color: var(--primary);
-    color: inherit;
-    text-decoration: none;
-}
-
-
-/* ==========================================================
-   ICON
-========================================================== */
-
-.dashboard-icon {
-    width: 70px;
-    height: 70px;
-    min-width: 70px;
-    border-radius: 15px;
-    background: #fdf0ef;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 34px;
-    font-weight: 700;
-    color: var(--primary);
-}
-
-.dashboard-icon i {
-    font-size: 30px;
-}
-
-
-/* ==========================================================
-   CONTENT
-========================================================== */
-
-.dashboard-content {
-    flex: 1;
-}
-
-.dashboard-content h4 {
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
-
-.dashboard-content p {
-    color: var(--text-light);
-    font-size: 15px;
-    margin-bottom: 0;
-    line-height: 1.7;
-}
-
-
-/* ==========================================================
-   CARD SIZE
-========================================================== */
-
-.dashboard-small {
-    min-height: 140px;
-}
-
-.dashboard-medium {
-    min-height: 180px;
-}
-
-.dashboard-large {
-    min-height: 324px;
-}
-
-.dashboard-full {
-    min-height: 180px;
-}
-
-
-/* ==========================================================
-   HOVER EFFECT
-========================================================== */
-
-.dashboard-card:hover .dashboard-icon {
-    background: var(--primary);
-    color: #fff;
-    transition: .3s;
-}
-
-.dashboard-card:hover .dashboard-icon i {
-    color: #fff;
-}
-
-.dashboard-card:hover h4 {
-    color: var(--primary);
-}
-
-
-/* ==========================================================
-   SECTION GAP
-========================================================== */
-
-.dashboard-menu .row {
-    margin-bottom: 8px;
-}
-
-
-/* ==========================================================
-   COMING SOON
-========================================================== */
-
-.dashboard-coming {
-    background: linear-gradient( 135deg, #fff, #f8f8f8);
-    border-style: dashed;
-}
-
-.dashboard-coming .dashboard-icon {
-    background: #ececec;
-}
-
-
-/* ==========================================================
-   COMMUNITY
-========================================================== */
-
-.community-section {
-    padding: 30px 0 70px;
-}
-
-.community-card {
-    background: linear-gradient( 135deg, var(--primary), #b31209);
-    border-radius: 20px;
-    padding: 45px;
-    color: #fff;
-    overflow: hidden;
-    position: relative;
-}
-
-.community-badge {
-    display: inline-block;
-    background: rgba(255, 255, 255, .15);
-    padding: 8px 18px;
-    border-radius: 50px;
-    font-size: 14px;
-    margin-bottom: 18px;
-}
-
-.community-title {
-    font-size: 34px;
-    font-weight: 700;
-    margin-bottom: 15px;
-}
-
-.community-description {
-    font-size: 16px;
-    opacity: .92;
-    line-height: 1.8;
-    max-width: 650px;
-}
-
-.community-info {
-    margin-top: 25px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.community-info span {
-    background: rgba(255, 255, 255, .15);
-    padding: 10px 18px;
-    border-radius: 50px;
-    font-size: 14px;
-}
-
-.community-button {
-    border-radius: 14px;
-    padding: 14px 30px;
-    font-weight: 600;
-}
-
-.community-button i {
-    margin-right: 8px;
 }

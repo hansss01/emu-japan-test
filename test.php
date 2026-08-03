@@ -1,15 +1,17 @@
-<?php
+<button onclick="speakJapanese('あ')">
 
-require 'bootstrap.php';
+🔊 あ
 
-$material = new MaterialController();
+</button>
 
-echo "<pre>";
+<button onclick="speakJapanese('こんにちは')">
 
-print_r(
+🔊 こんにちは
 
-    $material->materials(2)
+</button>
 
-);
+<button onclick="speakJapanese('ありがとうございます')">
 
-echo "</pre>";
+🔊 ありがとうございます
+
+</button>

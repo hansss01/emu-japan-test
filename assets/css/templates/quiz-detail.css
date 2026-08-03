@@ -1,0 +1,150 @@
+/* ==========================================================
+   QUIZ PREVIEW
+========================================================== */
+
+.quiz-preview-card {
+    background: #fff;
+    border-radius: 22px;
+    border: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .05);
+}
+
+.quiz-preview-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #212529;
+}
+
+.quiz-preview-description {
+    color: #6c757d;
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   INFO BAR
+========================================================== */
+
+.quiz-info-box {
+    background: #fafafa;
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid #ececec;
+    text-align: center;
+}
+
+.quiz-info-box small {
+    display: block;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.quiz-info-box strong {
+    font-size: 1.1rem;
+}
+
+
+/* ==========================================================
+   STATISTIC CARD
+========================================================== */
+
+.quiz-stat-card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .05);
+    border: none;
+}
+
+.quiz-stat-item {
+    background: #fafafa;
+    border-radius: 16px;
+    border: 1px solid #ececec;
+    padding: 20px;
+    height: 100%;
+}
+
+.quiz-stat-item small {
+    color: #6c757d;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.quiz-stat-item .value {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   HISTORY
+========================================================== */
+
+.quiz-history-card {
+    background: #fff;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .05);
+}
+
+.quiz-history-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #ececec;
+}
+
+.quiz-history-item:last-child {
+    border-bottom: none;
+}
+
+.history-attempt {
+    font-weight: 600;
+    color: #212529;
+}
+
+.history-date {
+    color: #6c757d;
+    font-size: .9rem;
+}
+
+
+/* ==========================================================
+   START BUTTON
+========================================================== */
+
+.btn-start-quiz {
+    border-radius: 999px;
+    padding: 14px 40px;
+    font-weight: 700;
+    font-size: 1rem;
+    min-width: 250px;
+}
+
+
+/* ==========================================================
+   EMPTY HISTORY
+========================================================== */
+
+.quiz-empty {
+    padding: 40px;
+    text-align: center;
+    color: #6c757d;
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:768px) {
+    .quiz-preview-title {
+        font-size: 1.5rem;
+    }
+    .quiz-info-box {
+        margin-bottom: 15px;
+    }
+    .quiz-stat-item {
+        margin-bottom: 15px;
+    }
+    .btn-start-quiz {
+        width: 100%;
+    }
+}

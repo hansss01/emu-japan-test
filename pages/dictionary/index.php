@@ -1,3 +1,5 @@
 <?php
 
-(new DictionaryController())->index();
+$controller = new DictionaryController();
+
+$controller->index();

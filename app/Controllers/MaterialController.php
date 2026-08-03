@@ -1,87 +1,142 @@
+
 <?php
 
 class MaterialController extends Controller
 {
     private MaterialCategoryModel $category;
     private MaterialModel $material;
-    private MaterialSectionModel $section;
+    private LearningProgressModel $progress;
 
     public function __construct()
     {
-        // Menggunakan model helper yang sudah Anda buat
         $this->category = model('MaterialCategoryModel');
         $this->material = model('MaterialModel');
-        $this->section = model('MaterialSectionModel');
+        $this->progress = model('LearningProgressModel');
     }
 
     /**
-     * Menampilkan detail materi berdasarkan slug
+     * Daftar materi
+     */
+    public function index()
+    {
+        $userId = $_SESSION['user_id'] ?? 1;
+
+        $categories = $this->category->getWithMaterials($userId);
+
+        $overall = $this->material->getOverallProgress($userId);
+
+        $pageTitle = 'Materi Pembelajaran';
+
+        $this->render(
+            'material-list',
+            compact(
+                'pageTitle',
+                'categories',
+                'overall'
+            )
+        );
+    }
+
+    /**
+     * Detail materi
      */
     public function show(string $slug)
     {
-        // 1. Ambil data material menggunakan model yang sudah di-instantiate di __construct
         $material = $this->material->findBySlug($slug);
 
-        // 2. Proteksi jika materi tidak ditemukan di database
         if (!$material) {
             Router::error404();
+            return;
         }
 
-        // 3. Ambil semua section yang berhubungan dengan materi ini
-        $sections = $this->section->getByMaterial($material['id']);
+        $userId = $_SESSION['user_id'] ?? 1;
+
+        // Tandai sudah dibaca
+        $this->progress->markAsRead(
+            $userId,
+            'material',
+            (int) $material['id']
+        );
+
+        // Status selesai
+        $isCompleted = $this->progress->isCompleted(
+            $userId,
+            'material',
+            (int) $material['id']
+        );
+
+        // Materi sebelumnya
+        $previous = $this->material->getPrevious(
+            (int) $material['category_id'],
+            (int) $material['sort_order']
+        );
+
+        // Materi berikutnya
+        $next = $this->material->getNext(
+            (int) $material['category_id'],
+            (int) $material['sort_order']
+        );
+
+        // Semua materi dalam kategori yang sama
+        $allMaterials = $this->material->getByCategory(
+            (int) $material['category_id']
+        );
+
+        // Cari posisi materi aktif
+        $currentIndex = 0;
+
+        foreach ($allMaterials as $index => $item) {
+            if ((int) $item['id'] === (int) $material['id']) {
+                $currentIndex = $index;
+                break;
+            }
+        }
+
+        // Ambil 3 sebelum + aktif + 10 sesudah
+        $sidebarMaterials = array_slice(
+            $allMaterials,
+            max(0, $currentIndex - 3),
+            14
+        );
 
         $pageTitle = $material['title'];
 
-        // 4. Render ke view 'material-detail' dengan membawa data yang dibutuhkan
         $this->render(
             'material-detail',
             compact(
                 'pageTitle',
                 'material',
-                'sections'
+                'previous',
+                'next',
+                'isCompleted',
+                'sidebarMaterials'
             )
         );
     }
 
     /**
-     * Halaman utama daftar kategori materi
+     * Tandai materi selesai
      */
-    public function index()
+    public function complete(string $slug)
     {
-        $categories = $this->category->getAll();
-    
-        foreach ($categories as &$category) {
-    
-            $category['materials'] = $this->material->getByCategory(
-                $category['id']
-            );
-    
+        $material = $this->material->findBySlug($slug);
+
+        if (!$material) {
+            Router::error404();
+            return;
         }
-    
-        $pageTitle = "Materi Pembelajaran";
-    
-        $this->render(
-            'list',
-            compact(
-                'pageTitle',
-                'categories'
-            )
+
+        $userId = $_SESSION['user_id'] ?? 1;
+
+        $this->progress->complete(
+            $userId,
+            'material',
+            (int) $material['id']
         );
-    }
 
-    /**
-     * Semua materi pada kategori
-     */
-    public function materials($categoryId)
-    {
-        return $this->material->getByCategory($categoryId);
-    }
-
-    /**
-     * Semua section pada materi
-     */
-    public function sections($materialId)
-    {
-        return $this->section->getByMaterial($materialId);
+        Router::redirect(
+            'materials/' . $material['slug']
+        );
     }
 }
+

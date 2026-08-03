@@ -1,3 +1,3 @@
 <?php
-
-(new FlashcardController())->index();
+$controller = new FlashcardController();
+$controller->index();

@@ -1,0 +1,222 @@
+/* ==========================================================
+   MATERIAL SIDEBAR
+   ========================================================== */
+
+.material-sidebar {
+    position: sticky;
+    top: 90px;
+}
+
+.material-sidebar-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+
+/* HEADER */
+
+.material-sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.material-sidebar-header small {
+    display: block;
+    color: var(--primary, #9d0b03);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 3px;
+}
+
+.material-sidebar-header h5 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.material-sidebar-header>span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 50px;
+    background: rgba(157, 11, 3, 0.08);
+    color: var(--primary, #9d0b03);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+
+/* LIST */
+
+.material-sidebar-list {
+    padding: 8px;
+    max-height: 620px;
+    overflow-y: auto;
+}
+
+
+/* ITEM */
+
+.material-sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 3px;
+    border-radius: 12px;
+    color: #555;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.material-sidebar-item:hover {
+    background: #f8f8f8;
+    color: var(--primary, #9d0b03);
+}
+
+
+/* NUMBER */
+
+.material-sidebar-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #f3f3f3;
+    color: #777;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+
+/* TITLE */
+
+.material-sidebar-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.material-sidebar-title small {
+    display: block;
+    margin-top: 3px;
+    color: var(--primary, #9d0b03);
+    font-size: 0.65rem;
+    font-weight: 600;
+}
+
+
+/* ACTIVE */
+
+.material-sidebar-item.active {
+    background: rgba(157, 11, 3, 0.09);
+    color: var(--primary, #9d0b03);
+}
+
+.material-sidebar-item.active .material-sidebar-number {
+    background: var(--primary, #9d0b03);
+    color: #ffffff;
+}
+
+.material-sidebar-item.active .material-sidebar-title {
+    font-weight: 700;
+}
+
+
+/* ARROW */
+
+.material-sidebar-item>i {
+    color: #aaa;
+    font-size: 0.7rem;
+    transition: transform 0.2s ease;
+}
+
+.material-sidebar-item:hover>i {
+    color: var(--primary, #9d0b03);
+    transform: translateX(3px);
+}
+
+
+/* FOOTER */
+
+.material-sidebar-footer {
+    padding: 13px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    text-align: center;
+}
+
+.material-sidebar-footer a {
+    color: #777;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.material-sidebar-footer a:hover {
+    color: var(--primary, #9d0b03);
+}
+
+
+/* SCROLLBAR */
+
+.material-sidebar-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.material-sidebar-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.material-sidebar-list::-webkit-scrollbar-thumb {
+    background: #d5d5d5;
+    border-radius: 10px;
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 991.98px) {
+    .material-sidebar {
+        position: static;
+        margin-top: 10px;
+    }
+    .material-sidebar-list {
+        max-height: 400px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .material-sidebar-card {
+        border-radius: 15px;
+    }
+    .material-sidebar-header {
+        padding: 15px;
+    }
+    .material-sidebar-list {
+        max-height: 350px;
+        padding: 6px;
+    }
+    .material-sidebar-item {
+        padding: 9px 8px;
+    }
+    .material-sidebar-title {
+        font-size: 0.8rem;
+    }
+}

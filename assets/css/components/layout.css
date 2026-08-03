@@ -1,83 +1,441 @@
-/* ==========================================================
-BREADCRUMB
-========================================================== */
+/* ==========================================================================
+   Component: Community Section (Clean White Card - Red Button Hover)
+   ========================================================================== */
 
-.emu-breadcrumb {
+.community-section {
+    padding: 30px 0 70px;
+}
+
+
+/* Card: Selalu Putih Bersih (Tidak berubah warna saat di-hover) */
+
+.community-card {
+    background: var(--white) !important;
+    border: 1px solid var(--border) !important;
+    border-top: 4px solid var(--primary) !important;
+    /* Garis aksen merah khas EMU Japan */
+    border-radius: 16px !important;
+    padding: 40px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04) !important;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+
+/* Hanya kartu saja yang sedikit melayang ketika didekati kursor, warnanya tetap putih */
+
+.community-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+
+/* Badge: Soft Red */
+
+.community-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(157, 11, 3, 0.07) !important;
+    color: var(--primary) !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+
+/* Indikator Pulse */
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--primary) !important;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 0 rgba(157, 11, 3, 0.4);
+    animation: pulse-red-soft 2s infinite;
+}
+
+@keyframes pulse-red-soft {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(157, 11, 3, 0.4);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(157, 11, 3, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(157, 11, 3, 0);
+    }
+}
+
+
+/* Tipografi */
+
+.community-title {
+    color: var(--text) !important;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.community-description {
+    color: var(--text-light) !important;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 650px;
+    margin-bottom: 25px;
+}
+
+
+/* Info Pills */
+
+.community-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-bottom: 30px;
 }
 
-.emu-breadcrumb ol {
-    display: flex;
+.info-pill {
+    background-color: #f8f9fa !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-light) !important;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    flex-wrap: wrap;
+    gap: 8px;
 }
 
-.emu-breadcrumb li {
+.info-pill i {
+    color: var(--primary) !important;
+}
+
+
+/* --- TOMBOL GABUNG SEKARANG (Default: Putih bersih dengan Border Merah) --- */
+
+.btn-community-cta,
+.community-button {
+    background-color: var(--white) !important;
+    color: var(--primary) !important;
+    border: 1.5px solid var(--primary) !important;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 12px 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease-in-out !important;
+    text-decoration: none;
+}
+
+
+/* --- EFEK HOVER (Ketika Kursor di atas Tombol: Berubah warna MERAH) --- */
+
+.btn-community-cta:hover,
+.community-button:hover {
+    background-color: var(--primary) !important;
+    /* Berubah menjadi merah pekat */
+    color: var(--white) !important;
+    /* Teks berubah menjadi putih */
+    box-shadow: 0 6px 18px rgba(157, 11, 3, 0.2) !important;
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================================
+   Component: Rich App Footer (Clean White & Red Accents)
+   ========================================================== */
+
+.app-footer {
+    background-color: var(--white) !important;
+    border-top: 1px solid var(--border) !important;
+    padding: 60px 0 30px !important;
+    margin-top: 60px !important;
+}
+
+
+/* Judul Kolom */
+
+.footer-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.footer-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background-color: var(--primary);
+    /* Garis bawah merah kecil */
+}
+
+.footer-title-sub {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+
+/* Teks Keterangan */
+
+.footer-about-text {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+
+/* Brand & Versi */
+
+.footer-brand .brand-text {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+}
+
+.footer-brand .badge-version {
+    font-size: 0.68rem;
+    font-weight: 600;
+    background-color: rgba(157, 11, 3, 0.05);
+    color: var(--primary);
+    border: 1px solid rgba(157, 11, 3, 0.1);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+
+/* Item Link Komunitas (WA / Telegram) */
+
+.community-link-item {
     display: flex;
     align-items: center;
-    font-size: 14px;
+    gap: 12px;
+    padding: 10px 14px;
+    background-color: #f8f9fa;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all var(--transition);
+}
+
+.community-link-item:hover {
+    background-color: var(--white);
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(157, 11, 3, 0.05);
+    transform: translateY(-1px);
+}
+
+.community-link-item .icon-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: var(--white);
+}
+
+.community-link-item .icon-box.whatsapp {
+    background-color: #25D366;
+}
+
+.community-link-item .icon-box.telegram {
+    background-color: #0088cc;
+}
+
+.community-link-item .link-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.community-link-item .link-desc {
+    font-size: 0.72rem;
     color: var(--text-light);
 }
 
-.emu-breadcrumb li:not(:last-child)::after {
-    content: "/";
-    margin-left: 10px;
-    color: #bbb;
+
+/* Tombol Sosial Media Melayang Merah */
+
+.social-icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #f8f9fa;
+    border: 1px solid var(--border);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all var(--transition);
+    text-decoration: none;
 }
 
-.emu-breadcrumb a {
+.social-icon-btn:hover {
+    background-color: var(--primary) !important;
+    color: var(--white) !important;
+    border-color: var(--primary) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(157, 11, 3, 0.2);
+}
+
+
+/* Hubungi Kami & Copyright */
+
+.footer-contact-link {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.footer-contact-link:hover {
     color: var(--primary);
+}
+
+.footer-divider {
+    border-top: 1px solid var(--border);
+    margin: 40px 0 20px;
+    opacity: 1;
+}
+
+.footer-copyright {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+.heart-icon {
+    color: var(--primary);
+    animation: heartBeat 1.5s infinite;
+    display: inline-block;
+}
+
+@keyframes heartBeat {
+    0% {
+        transform: scale(1);
+    }
+    14% {
+        transform: scale(1.1);
+    }
+    28% {
+        transform: scale(1);
+    }
+    42% {
+        transform: scale(1.1);
+    }
+    70% {
+        transform: scale(1);
+    }
+}
+
+
+/* Link Bawah */
+
+.footer-links .footer-link {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.footer-links .footer-link:hover {
+    color: var(--primary);
+}
+
+
+/* ==========================================================
+   Component: Custom Breadcrumb (Clean Minimalist)
+   ========================================================== */
+
+.custom-breadcrumb-wrapper {
+    background-color: #f1f3f5 !important;
+    /* Warna abu-abu sangat tipis sebagai pemisah */
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0 !important;
+    margin-bottom: 30px;
+}
+
+.custom-breadcrumb-wrapper .breadcrumb {
+    background: transparent !important;
+    padding: 0 !important;
+    font-size: 0.85rem;
     font-weight: 500;
 }
 
-.emu-breadcrumb span {
+
+/* Link Breadcrumb */
+
+.custom-breadcrumb-wrapper .breadcrumb-item a {
+    color: var(--text-light) !important;
+    text-decoration: none;
+    transition: color var(--transition);
+    display: inline-flex;
+    align-items: center;
+}
+
+
+/* Efek Hover berubah menjadi merah */
+
+.custom-breadcrumb-wrapper .breadcrumb-item a:hover {
+    color: var(--primary) !important;
+}
+
+.custom-breadcrumb-wrapper .breadcrumb-item a i {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    transition: color var(--transition);
+}
+
+.custom-breadcrumb-wrapper .breadcrumb-item a:hover i {
+    color: var(--primary) !important;
+}
+
+
+/* Halaman Aktif (Segment Terakhir) */
+
+.custom-breadcrumb-wrapper .breadcrumb-item.active {
+    color: var(--primary) !important;
+    /* Merah khas EMU Japan */
     font-weight: 600;
+    display: inline-flex;
+    align-items: center;
 }
 
 
-/* ==========================================================
-SECTION TITLE
-========================================================== */
+/* Mengubah karakter pemisah default Bootstrap (/) menjadi ikon chevron modern */
 
-.section-title {
-    margin-bottom: 35px;
-}
-
-.section-title h2 {
-    font-size: 30px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 10px;
-}
-
-.section-title p {
+.custom-breadcrumb-wrapper .breadcrumb-item+.breadcrumb-item::before {
+    content: "\F285" !important;
+    /* Kode unicode Bootstrap Icon bi-chevron-right */
+    font-family: "bootstrap-icons" !important;
+    font-size: 0.7rem;
     color: var(--text-light);
-    margin: 0;
-}
-
-
-/* ==========================================================
-PAGE HEADER
-========================================================== */
-
-.page-header {
-    padding: 70px 0 35px;
-}
-
-.page-header h1 {
-    font-size: 38px;
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 10px;
-}
-
-.page-header p {
-    font-size: 17px;
-    color: var(--text-light);
-    margin: 0;
-    max-width: 700px;
+    opacity: 0.7;
+    padding-right: 8px;
 }
