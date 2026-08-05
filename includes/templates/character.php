@@ -151,8 +151,3 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-<?php
-$content = ob_get_clean();
-
-include template('base.php');
-?>

@@ -14,24 +14,38 @@ Router::post('materials/{slug}/complete', 'pages/materials/complete.php');
 
 /*
 |--------------------------------------------------------------------------
-| QUIZ
+| QUIZ ROUTES
 |--------------------------------------------------------------------------
 */
-
 Router::get('quiz', 'pages/quiz/index.php');
 
-// ---> TARUH DI SINI (PALING ATAS UNTUK URUSAN SLUG) <---
-Router::get('quiz/start', 'pages/quiz/start.php');
+Router::get('quiz/start/{slug}', 'pages/quiz/start.php');
 
-// Rute submit
-Router::post('quiz/{slug}/submit', 'pages/quiz/submit.php');
+// Rute dengan 2 parameter (harus di atas rute dengan 1 parameter!)
+Router::get(
+    'quiz/{slug}/result/{attemptId}',
+    'pages/quiz/result.php'
+);
 
-// Rute detail/preview (Taruh di bawah start)
+// Rute statis khusus POST
+Router::post(
+    'quiz/reset-progress',
+    'pages/quiz/reset-progress.php'
+);
+
+// Rute baru untuk menangani expired attempt via JavaScript / Beacon / Timeout
+Router::post(
+    'quiz/{slug}/expire',
+    'pages/quiz/expire.php'
+);
+
+// Rute dengan 1 parameter (paling bawah di antara rute quiz dinamis lainnya)
 Router::get('quiz/{slug}', 'pages/quiz/show.php');
 
-
-// Reset Progress (Jika ada fitur ini)
-Router::post('quiz/reset-progress', 'pages/quiz/reset-progress.php');
+Router::post(
+    'quiz/{slug}/submit',
+    'pages/quiz/submit.php'
+);
 
 /*
 |--------------------------------------------------------------------------
@@ -86,4 +100,6 @@ Router::get('huruf-katakana', 'pages/characters/katakana.php');
 
 Router::get('flashcard', 'pages/flashcard/index.php');
 Router::post('flashcard/{id}/complete', 'pages/flashcard/complete.php');
+
+Router::get('flashcard/reset-progress', 'pages/flashcard/reset-progress.php');
 Router::post('flashcard/reset-progress', 'pages/flashcard/reset-progress.php');

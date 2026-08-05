@@ -2,168 +2,227 @@
 
 class FlashcardController extends Controller
 {
-    private $kanjiModel;
-    private $progressModel;
+    private FlashcardModel $flashcardModel;
+    private LearningProgressModel $progressModel;
 
     public function __construct()
     {
-        $this->kanjiModel = model('KanjiModel');
-        $this->progressModel = new LearningProgressModel();
+        $this->flashcardModel = model('FlashcardModel');
+        $this->progressModel  = model('LearningProgressModel');
     }
 
-    private function getUserId()
+    /**
+     * Ambil ID user login
+     */
+    private function getUserId(): int
     {
-        return $_SESSION['user_id'] ?? $_SESSION['user']['id'] ?? 1;
+        return (int)(
+            $_SESSION['user_id']
+            ?? $_SESSION['user']['id']
+            ?? 1
+        );
     }
 
+    /**
+     * Membuat query string agar filter tetap dipertahankan
+     */
+    private function buildQuery(): string
+    {
+        return http_build_query([
+            'level'   => $_GET['level']   ?? 'ALL',
+            'status'  => $_GET['status']  ?? 'all',
+            'index'   => $_GET['index']   ?? 0,
+            'shuffle' => $_GET['shuffle'] ?? 0,
+        ]);
+    }
+
+    /**
+     * Halaman Flashcard
+     */
     public function index()
     {
-        $pageTitle      = "Flashcard Kanji";
-        $userId         = $this->getUserId();
-        $selectedLevel  = isset($_GET['level']) ? trim($_GET['level']) : 'N5';
-        $selectedStatus = isset($_GET['status']) ? trim($_GET['status']) : 'all'; // 'all', 'unlearned', 'learned'
-        $currentIndex   = isset($_GET['index']) ? (int)$_GET['index'] : 0;
-        $isShuffle      = isset($_GET['shuffle']) && $_GET['shuffle'] === '1';
+        $pageTitle = "Flashcard Kanji";
 
-        // 1. Susun Query SQL Berdasarkan Level dan Filter Status (Normalized UPPER)
-        if (strtoupper($selectedLevel) === 'ALL') {
-            $sql = "SELECT k.*, COALESCE(ulp.is_completed, 0) as is_completed 
-                    FROM kanji k 
-                    LEFT JOIN user_learning_progress ulp ON k.id = ulp.item_id AND ulp.user_id = ? AND ulp.module = 'flashcard'";
-            $params = [$userId];
-            $types = "i";
-        } else {
-            $sql = "SELECT k.*, COALESCE(ulp.is_completed, 0) as is_completed 
-                    FROM kanji k 
-                    LEFT JOIN user_learning_progress ulp ON k.id = ulp.item_id AND ulp.user_id = ? AND ulp.module = 'flashcard'
-                    WHERE UPPER(k.jlpt_level) = UPPER(?)";
-            $params = [$userId, $selectedLevel];
-            $types = "is";
-        }
+        $userId = $this->getUserId();
 
-        // Filter Status (Semua / Belum / Sudah Dipelajari)
-        if ($selectedStatus === 'unlearned') {
-            $sql .= (strtoupper($selectedLevel) === 'ALL' ? " WHERE" : " AND") . " (ulp.is_completed IS NULL OR ulp.is_completed = 0)";
-        } elseif ($selectedStatus === 'learned') {
-            $sql .= (strtoupper($selectedLevel) === 'ALL' ? " WHERE" : " AND") . " ulp.is_completed = 1";
-        }
+        $selectedLevel = $_GET['level'] ?? 'ALL';
+        $selectedStatus = $_GET['status'] ?? 'all';
+        $currentIndex = isset($_GET['index'])
+            ? (int)$_GET['index']
+            : 0;
 
-        // Urutan (Shuffle / Default ID)
-        if ($isShuffle) {
-            $sql .= " ORDER BY RAND()";
-        } else {
-            $sql .= " ORDER BY k.id ASC";
-        }
+        $isShuffle = isset($_GET['shuffle'])
+            && $_GET['shuffle'] == 1;
 
-        // Eksekusi Query menggunakan koneksi database yang aman dari model
-        $cards = [];
-        $dbConn = method_exists($this->kanjiModel, 'getDbConnection') 
-            ? $this->kanjiModel->getDbConnection() 
-            : (property_exists($this->kanjiModel, 'db') ? $this->kanjiModel->db : null);
+        /*
+        |--------------------------------------------------------------------------
+        | Ambil seluruh kartu
+        |--------------------------------------------------------------------------
+        */
 
-        if ($dbConn) {
-            $stmt = $dbConn->prepare($sql);
-            if ($stmt) {
-                if (!empty($params)) {
-                    $stmt->bind_param($types, ...$params);
-                }
-                $stmt->execute();
-                $cards = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-            }
-        }
-        
-        $cards = $cards ?? [];
+        $cards = $this->flashcardModel->getCards(
+            $userId,
+            $selectedLevel,
+            $selectedStatus,
+            $isShuffle
+        );
+
         $totalCards = count($cards);
 
-        // 2. Validasi Index & Card Aktif
-        if ($currentIndex < 0) $currentIndex = 0;
-        if ($currentIndex >= $totalCards && $totalCards > 0) $currentIndex = $totalCards - 1;
+        if ($currentIndex < 0) {
+            $currentIndex = 0;
+        }
 
-        $card = !empty($cards) ? $cards[$currentIndex] : null;
+        if ($currentIndex >= $totalCards && $totalCards > 0) {
+            $currentIndex = $totalCards - 1;
+        }
+
+        $card = $cards[$currentIndex] ?? null;
+
+        /*
+        |--------------------------------------------------------------------------
+        | Contoh penggunaan
+        |--------------------------------------------------------------------------
+        */
+
         $examples = [];
+
+        if ($card) {
+            $examples = $this->flashcardModel->getExamples(
+                (int)$card['id']
+            );
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Status kartu
+        |--------------------------------------------------------------------------
+        */
+
         $isLearned = false;
-        $currentDisplay = $totalCards > 0 ? ($currentIndex + 1) : 0;
 
-        if ($card && isset($card['id'])) {
-            $examples = $this->kanjiModel->getExamples($card['id']);
-            $isLearned = (int)($card['is_completed'] ?? 0) === 1;
+        if ($card) {
+            $isLearned = (int)$card['is_completed'] === 1;
         }
 
-        // 3. Hitung Navigasi Next/Prev
-        $prevIndex = ($currentIndex > 0) ? $currentIndex - 1 : null;
-        $nextIndex = ($currentIndex < $totalCards - 1) ? $currentIndex + 1 : null;
+        /*
+        |--------------------------------------------------------------------------
+        | Progress
+        |--------------------------------------------------------------------------
+        */
 
-        // 4. STATISTIK PROGRESS KESELURUHAN LEVEL
-        if (strtoupper($selectedLevel) === 'ALL') {
-            $learnedCount      = $this->progressModel->getLearnedCountAll($userId);
-            $totalKanjiOverall = $this->kanjiModel->getTotalCount();
-        } else {
-            $learnedCount      = $this->progressModel->getLearnedCountByLevel($userId, $selectedLevel);
-            $totalKanjiOverall = $this->kanjiModel->getCountByLevel($selectedLevel);
-        }
+        $stats = $this->flashcardModel->getProgressStats(
+            $userId,
+            $selectedLevel
+        );
 
-        $progressPercent = ($totalKanjiOverall > 0) ? round(($learnedCount / max($totalKanjiOverall, 1)) * 100) : 0;
-        $resetUrl = url('flashcard/reset-progress?level=' . urlencode($selectedLevel));
+        $learnedCount = $stats['learned_count'];
+        $totalKanjiOverall = $stats['total_cards'];
+        $progressPercent = $stats['progress_percent'];
 
-        // Render view template flashcard utama (totalKanjiOverall SUDAH DITAMBAHKAN)
-        $this->render('flashcard', compact(
-            'pageTitle', 
-            'card', 
-            'examples', 
-            'currentIndex', 
-            'currentDisplay',
-            'totalCards', 
-            'totalKanjiOverall',
-            'prevIndex', 
-            'nextIndex',
-            'selectedLevel',
-            'selectedStatus',
-            'isShuffle',
-            'learnedCount',
-            'progressPercent',
-            'isLearned',
-            'resetUrl'
-        ));
+        /*
+        |--------------------------------------------------------------------------
+        | Navigasi
+        |--------------------------------------------------------------------------
+        */
+
+        $currentDisplay = $totalCards > 0
+            ? $currentIndex + 1
+            : 0;
+
+        $prevIndex = ($currentIndex > 0)
+            ? $currentIndex - 1
+            : null;
+
+        $nextIndex = ($currentIndex < ($totalCards - 1))
+            ? $currentIndex + 1
+            : null;
+
+        /*
+        |--------------------------------------------------------------------------
+        | Render
+        |--------------------------------------------------------------------------
+        */
+
+        $this->render(
+            'flashcard',
+            compact(
+                'pageTitle',
+
+                'card',
+                'cards',
+                'examples',
+
+                'currentIndex',
+                'currentDisplay',
+
+                'totalCards',
+
+                'prevIndex',
+                'nextIndex',
+
+                'selectedLevel',
+                'selectedStatus',
+                'isShuffle',
+
+                'learnedCount',
+                'totalKanjiOverall',
+                'progressPercent',
+
+                'isLearned'
+            )
+        );
     }
 
     /**
-     * Endpoint untuk menandai kartu selesai (Form Submit Handler)
+     * Tandai sudah dipelajari
      */
-    public function complete($cardId)
+    public function complete(int $id)
     {
         $userId = $this->getUserId();
-        $cardId = (int)$cardId;
 
-        if ($cardId > 0) {
-            $this->progressModel->complete($userId, 'flashcard', $cardId);
-        }
+        $this->progressModel->saveProgress(
+            $userId,
+            'flashcard',
+            $id
+        );
 
-        // Ambil parameter dari query string saat form disubmit
-        $level   = $_GET['level'] ?? 'N5';
-        $status  = $_GET['status'] ?? 'all';
-        $index   = $_GET['index'] ?? 0;
-        $shuffle = $_GET['shuffle'] ?? '0';
-
-        // Redirect kembali ke halaman flashcard dengan state query yang lengkap
-        Router::redirect('flashcard?level=' . urlencode($level) . '&status=' . urlencode($status) . '&index=' . (int)$index . '&shuffle=' . urlencode($shuffle));
+        Router::redirect(
+            'flashcard?' . $this->buildQuery()
+        );
     }
 
     /**
-     * Endpoint untuk mereset progress flashcard berdasarkan level
+     * Reset progress
      */
     public function reset()
     {
         $userId = $this->getUserId();
-        $selectedLevel = $_GET['level'] ?? 'N5';
 
-        if (strtoupper($selectedLevel) === 'ALL') {
-            if (method_exists($this->progressModel, 'resetAllProgress')) {
-                $this->progressModel->resetAllProgress($userId, 'flashcard');
-            }
+        $level = $_GET['level'] ?? 'ALL';
+
+        if (strtoupper($level) === 'ALL') {
+
+            $this->progressModel
+                ->resetAllProgress(
+                    $userId,
+                    'flashcard'
+                );
+
         } else {
-            $this->progressModel->resetProgressByLevel($userId, $selectedLevel);
+
+            $this->progressModel
+                ->resetProgressByLevel(
+                    $userId,
+                    'flashcard',
+                    $level
+                );
         }
 
-        Router::redirect('flashcard?level=' . urlencode($selectedLevel) . '&index=0');
+        Router::redirect(
+            'flashcard?level=' .
+            urlencode($level) .
+            '&index=0'
+        );
     }
 }

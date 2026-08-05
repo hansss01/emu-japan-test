@@ -1,122 +1,229 @@
 <?php
-$currentCardId   = $card['id'] ?? 0;
-$currentLevel    = $selectedLevel ?? 'N5';
-$currentIndexNum = $currentIndex ?? 0;
-$currentStatus   = $selectedStatus ?? 'all';
-$currentShuffle  = !empty($isShuffle) ? '1' : '0';
-
-// Buat query string umum untuk mempertahankan filter saat navigasi
-$queryString = '&level=' . urlencode($currentLevel) . '&status=' . urlencode($currentStatus) . '&shuffle=' . $currentShuffle;
+if (!$card):
 ?>
+<div class="alert alert-warning rounded-4 shadow-sm text-center py-5">
+    <h4 class="fw-bold mb-2">Flashcard tidak ditemukan</h4>
+    <p class="text-muted mb-3">
+        Tidak ada data sesuai filter yang dipilih.
+    </p>
 
-<?php if ($card): ?>
-    <div id="cardStateMeta" data-card-id="<?= $currentCardId ?>"></div>
-    
-    <!-- Wrapper & Flashcard 3D Flip -->
-    <div class="flashcard-wrapper mb-4">
-        <div id="flashcard" class="flashcard">
-            
-            <!-- SISI DEPAN (FRONT) -->
-            <div class="flashcard-face flashcard-front d-flex flex-column justify-content-between align-items-center text-center p-4">
+    <a href="<?= url('flashcard') ?>"
+       class="btn btn-danger rounded-pill px-4">
+        Kembali
+    </a>
+</div>
 
+<?php return; endif; ?>
 
-                <div class="my-auto">
-                    <h1 class="kanji-display-front mb-0"><?= e($card['kanji']) ?></h1>
+<div class="flashcard-wrapper">
+
+    <div id="flashcard" class="flashcard">
+
+        <!-- ================= FRONT ================= -->
+
+        <div class="flashcard-face flashcard-front">
+
+            <div class="text-center h-100 d-flex flex-column justify-content-center">
+
+                <div class="text-muted small mb-3">
+                    Kanji
                 </div>
 
-                <div class="text-muted small">
-                    <i class="bi bi-arrow-repeat me-1"></i> Klik kartu untuk melihat arti & cara baca
-                </div>
-            </div>
+                <h1 class="kanji-display-front">
+                    <?= e($card['kanji']) ?>
+                </h1>
 
-            <!-- SISI BELAKANG (BACK) -->
-            <div class="flashcard-face flashcard-back d-flex flex-column justify-content-between p-4 text-start">
-                <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
-                    <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-1 rounded-pill fw-semibold">Detail Kanji</span>
-                    <h3 class="kanji-title-back mb-0"><?= e($card['kanji']) ?></h3>
+                <div class="mt-4 text-muted">
+                    Klik kartu untuk melihat detail
                 </div>
 
-                <div class="my-auto py-2">
-                    <div class="mb-3">
-                        <span class="text-muted small text-uppercase fw-bold d-block mb-1">Arti / Makna</span>
-                        <div class="meaning-badge text-truncate"><?= e($card['meaning'] ?? '-') ?></div>
-                    </div>
-
-                    <div class="row g-2">
-                        <div class="col-6">
-                            <div class="info-card p-2.5">
-                                <span class="info-label text-muted fw-bold">Onyomi</span>
-                                <span class="info-value text-secondary fw-semibold fs-6"><?= e($card['onyomi'] ?? '-') ?></span>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="info-card p-2.5">
-                                <span class="info-label text-muted fw-bold">Kunyomi</span>
-                                <span class="info-value text-secondary fw-semibold fs-6"><?= e($card['kunyomi'] ?? '-') ?></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="text-center text-muted small border-top pt-2">
-                    <span>Tekan Spasi untuk kembali ke sisi depan</span>
-                </div>
             </div>
 
         </div>
-    </div>
 
-    <!-- Tombol Aksi Tandai Dipelajari -->
-    <div class="text-center my-4">
-        <form action="<?= url('flashcard/' . $currentCardId . '/complete?index=' . $currentIndexNum . $queryString) ?>" method="POST">
-            <?php if(!$isLearned): ?>
-                <button type="submit" id="btnComplete" class="btn btn-outline-success rounded-pill px-5 py-3 fw-semibold shadow-sm fs-5 d-inline-flex align-items-center gap-2">
-                    <i class="bi bi-check-circle"></i> <span id="learned-btn-text">Tandai Dipelajari</span>
-                </button>
-            <?php else: ?>
-                <button type="submit" id="btnComplete" class="btn btn-success text-white px-5 py-3 rounded-pill fw-semibold shadow-sm fs-5 d-inline-flex align-items-center gap-2">
-                    <i class="bi bi-check-circle-fill"></i> <span id="learned-btn-text">Telah Dipelajari</span>
-                </button>
-            <?php endif; ?>
-        </form>
-    </div>
+        <!-- ================= BACK ================= -->
 
-    <!-- Navigasi Next & Prev -->
-    <div id="flashcard-nav-wrapper" class="row align-items-center mt-4">
-        <div class="col-4">
-            <?php if ($prevIndex !== null): ?>
-                <a href="?index=<?= $prevIndex ?><?= $queryString ?>" id="btn-prev-card" class="btn btn-outline-secondary w-100 py-2 rounded-pill fw-semibold">
-                    ← Sebelumnya
-                </a>
-            <?php else: ?>
-                <a href="#" class="btn btn-outline-secondary w-100 py-2 rounded-pill fw-semibold disabled opacity-50">
-                    ← Sebelumnya
-                </a>
-            <?php endif; ?>
+        <div class="flashcard-face flashcard-back">
+
+            <div class="fc-back-body">
+
+                <!-- Header: Kanji (25%) + Arti & Hiragana (75%) -->
+                <div class="fc-header-row">
+                    <div class="fc-kanji-col">
+                        <h1 class="kanji-back-display mb-0">
+                            <?= e($card['kanji']) ?>
+                        </h1>
+                    </div>
+                    <div class="fc-info-col">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <div>
+                                <small class="text-uppercase text-muted d-block" style="font-size: 11px;">
+                                    Arti
+                                </small>
+                                <h3 class="fw-bold mb-0 text-dark">
+                                    <?= e($card['meaning']) ?>
+                                </h3>
+                            </div>
+                            <span class="badge bg-danger">
+                                <?= e($selectedLevel) ?>
+                            </span>
+                        </div>
+                        <div class="text-danger fw-semibold fs-5 mt-1">
+                            <?= e($card['hiragana']) ?>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onyomi & Kunyomi (2 Kolom Sejajar) -->
+                <div class="row g-2 mb-3 pt-3 border-top">
+                    <div class="col-6">
+                        <small class="text-muted d-block" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">
+                            Onyomi
+                        </small>
+                        <div class="fw-semibold text-secondary">
+                            <?= e($card['onyomi']) ?>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted d-block" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">
+                            Kunyomi
+                        </small>
+                        <div class="fw-semibold text-secondary">
+                            <?= e($card['kunyomi']) ?>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contoh Penggunaan (Gaya Kamus / Dictionary Style) -->
+                <?php if (!empty($examples)): ?>
+
+                    <div class="fc-examples-section pt-3 border-top">
+
+                        <h6 class="fw-bold mb-3 text-dark" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">
+                            Contoh Penggunaan
+                        </h6>
+
+                        <div class="example-list">
+                            <?php foreach ($examples as $index => $example): ?>
+                                <div class="example-item py-2 <?= ($index > 0) ? 'border-top' : '' ?>">
+
+                                    <div class="d-flex align-items-baseline gap-2">
+                                        <span class="fw-bold fs-5 text-dark" style="font-family: 'Noto Sans JP', sans-serif;">
+                                            <?= e($example['example_jp']) ?>
+                                        </span>
+                                        <span class="text-danger fw-semibold">
+                                            <?= e($example['example_hiragana']) ?>
+                                        </span>
+                                    </div>
+
+                                    <div class="text-secondary fst-italic small">
+                                        <?= e($example['example_romaji']) ?>
+                                    </div>
+
+                                    <div class="text-dark small mt-1">
+                                        <?= e($example['example_id']) ?>
+                                    </div>
+
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+
+                    </div>
+
+                <?php endif; ?>
+
+            </div>
+
         </div>
 
-        <div class="col-4 text-center">
-            <span class="text-muted small fw-bold">
-                <?= $currentDisplay ?> / <?= $totalCards ?? 0 ?>
-            </span>
-        </div>
-
-        <div class="col-4">
-            <?php if ($nextIndex !== null): ?>
-                <a href="?index=<?= $nextIndex ?><?= $queryString ?>" id="btn-next-card" class="btn btn-danger w-100 py-2 rounded-pill fw-semibold text-white">
-                    Selanjutnya →
-                </a>
-            <?php else: ?>
-                <a href="#" class="btn btn-outline-secondary w-100 py-2 rounded-pill fw-semibold disabled opacity-50">
-                    Selesai ✓
-                </a>
-            <?php endif; ?>
-        </div>
     </div>
 
-<?php else: ?>
-    <div class="alert alert-warning text-center p-5 rounded-4 shadow-sm">
-        <h4>Belum ada data Kanji untuk filter/level ini.</h4>
-        <a href="<?= url('flashcard?level=N5&status=all&index=0') ?>" class="btn btn-primary mt-3 rounded-pill px-4">Kembali ke Default (N5)</a>
+</div>
+
+<!-- Tombol Tandai Selesai -->
+
+<div class="text-center my-4">
+
+    <form method="POST"
+          action="<?= url('flashcard/'.$card['id'].'/complete?'.http_build_query([
+                'level'=>$selectedLevel,
+                'status'=>$selectedStatus,
+                'index'=>$currentIndex,
+                'shuffle'=>$isShuffle?1:0
+          ])) ?>">
+
+        <?php if($isLearned): ?>
+
+            <button class="btn btn-success btn-lg rounded-pill px-5 shadow-sm">
+
+                <i class="bi bi-check-circle-fill me-1"></i>
+
+                Telah Dipelajari
+
+            </button>
+
+        <?php else: ?>
+
+            <button class="btn btn-outline-success btn-lg rounded-pill px-5 shadow-sm">
+
+                <i class="bi bi-check-circle me-1"></i>
+
+                Tandai Dipelajari
+
+            </button>
+
+        <?php endif; ?>
+
+    </form>
+
+</div>
+
+<!-- Navigasi -->
+
+<div class="row mt-4 align-items-center">
+
+    <div class="col-4">
+
+        <?php if($prevIndex!==null): ?>
+
+            <a class="btn btn-outline-secondary w-100 rounded-pill py-2"
+               href="?<?= http_build_query([
+                    'index'=>$prevIndex,
+                    'level'=>$selectedLevel,
+                    'status'=>$selectedStatus,
+                    'shuffle'=>$isShuffle?1:0
+               ]) ?>">
+                ← Sebelumnya
+            </a>
+
+        <?php endif; ?>
+
     </div>
-<?php endif; ?>
+
+    <div class="col-4 text-center">
+
+        <span class="fw-bold text-muted">
+            <?= $currentDisplay ?> / <?= $totalCards ?>
+        </span>
+
+    </div>
+
+    <div class="col-4">
+
+        <?php if($nextIndex!==null): ?>
+
+            <a class="btn btn-danger w-100 rounded-pill py-2 shadow-sm"
+               href="?<?= http_build_query([
+                    'index'=>$nextIndex,
+                    'level'=>$selectedLevel,
+                    'status'=>$selectedStatus,
+                    'shuffle'=>$isShuffle?1:0
+               ]) ?>">
+                Selanjutnya →
+            </a>
+
+        <?php endif; ?>
+
+    </div>
+
+</div>

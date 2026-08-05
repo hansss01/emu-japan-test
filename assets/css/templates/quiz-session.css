@@ -1,0 +1,478 @@
+/* ===========================================================
+   EMU JAPAN
+   QUIZ SESSION
+=========================================================== */
+
+body {
+    background: #f6f7fb;
+}
+
+
+/* ===========================
+   WRAPPER
+=========================== */
+
+.quiz-session {
+    min-height: 100vh;
+}
+
+
+/* ===========================
+   HEADER
+=========================== */
+
+.quiz-header {
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background: #fff;
+    border-bottom: 1px solid #ececec;
+}
+
+.quiz-header-left h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #222;
+}
+
+.quiz-header-left small {
+    color: #888;
+}
+
+.timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: #fff5f5;
+    border: 2px solid #9d0b03;
+    border-radius: 999px;
+    font-weight: 700;
+    color: #9d0b03;
+    min-width: 120px;
+    justify-content: center;
+}
+
+
+/* ===========================
+   BODY
+=========================== */
+
+.quiz-body {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 32px;
+    padding: 30px;
+    align-items: start;
+}
+
+
+/* ===========================
+   CONTENT
+=========================== */
+
+.quiz-content {
+    width: 100%;
+}
+
+.question-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+}
+
+
+/* ===========================
+   PROGRESS
+=========================== */
+
+.question-progress {
+    font-size: 18px;
+    font-weight: 700;
+    color: #9d0b03;
+    margin-bottom: 25px;
+}
+
+.question-progress span:first-child {
+    font-size: 34px;
+}
+
+.question-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 35px;
+    color: #222;
+}
+
+
+/* ===========================
+   OPTIONS
+=========================== */
+
+.question-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.answer-radio {
+    display: none;
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    border: 2px solid #ececec;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: .25s;
+    background: #fff;
+}
+
+.option-label:hover {
+    border-color: #9d0b03;
+    transform: translateY(-2px);
+}
+
+.answer-radio:checked+.option-label {
+    border-color: #9d0b03;
+    background: #fff3f3;
+}
+
+.option-letter {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+}
+
+.answer-radio:checked+.option-label .option-letter {
+    background: #9d0b03;
+    color: #fff;
+}
+
+.option-text {
+    font-size: 18px;
+}
+
+
+/* ===========================
+   NAVIGATION
+=========================== */
+
+.question-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+
+/* ===========================
+   SIDEBAR
+=========================== */
+
+.quiz-sidebar {
+    position: sticky;
+    top: 95px;
+}
+
+.sidebar-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+}
+
+.sidebar-title {
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.sidebar-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+
+/* ===========================
+   GRID NOMOR
+=========================== */
+
+.question-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.question-number {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 12px;
+    background: #ececec;
+    color: #444;
+    /* Pastikan warna teks default jelas */
+    font-weight: 700;
+    transition: .2s;
+}
+
+.question-number:hover {
+    transform: scale(1.05);
+}
+
+.question-number.active {
+    background: #9d0b03 !important;
+    color: #fff !important;
+    /* Memastikan teks menjadi putih bersih saat aktif */
+}
+
+.question-number.completed {
+    background: #198754;
+    color: #fff;
+}
+
+.question-number.active.completed {
+    background: #9d0b03 !important;
+    color: #fff !important;
+    /* Tetap putih meskipun soal yang sudah dijawab sedang dibuka aktif */
+}
+
+.question-number.unanswered {
+    background: #ececec;
+    color: #444;
+}
+
+
+/* ===========================
+   LEGEND
+=========================== */
+
+.sidebar-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.sidebar-legend div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legend {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+}
+
+.legend.completed {
+    background: #198754;
+}
+
+.legend.unanswered {
+    background: #d9d9d9;
+}
+
+.legend.active {
+    background: #9d0b03;
+}
+
+
+/* ===========================
+   SUBMIT
+=========================== */
+
+.sidebar-submit {
+    margin-top: 25px;
+}
+
+
+/* ===========================
+   LAYOUT UTAMA (DESKTOP)
+   =========================== */
+
+.quiz-body {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.quiz-content {
+    flex: 1;
+    /* Konten kuis mengambil ruang utama yang lebih besar */
+    min-width: 0;
+}
+
+.quiz-sidebar {
+    width: 320px;
+    flex-shrink: 0;
+}
+
+
+/* Layout Utama Sejajar di Atas */
+
+.quiz-body {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    /* Kunci agar box content dan sidebar sejajar rata atas */
+}
+
+.quiz-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.quiz-sidebar {
+    width: 320px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 20px;
+    /* Membuat sidebar ikut menempel rapi saat halaman di-scroll ke bawah */
+}
+
+
+/*
+=========================================
+REVIEW MODE
+=========================================
+*/
+
+.option-label.correct {
+    background: #d1fae5;
+    border-color: #22c55e;
+    color: #166534;
+}
+
+.option-label.wrong {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+.option-label.user-answer {
+    font-weight: 700;
+}
+
+.option-label.correct::after {
+    content: "✓";
+    float: right;
+    font-weight: bold;
+    color: #16a34a;
+}
+
+.option-label.wrong::after {
+    content: "✕";
+    float: right;
+    font-weight: bold;
+    color: #dc2626;
+}
+
+
+/* ===========================
+   GRID NOMOR & LEGEND STATUS
+=========================== */
+
+.question-number {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 12px;
+    background: #f1f3f5;
+    /* Abu-abu muda bersih */
+    color: #212529;
+    /* Warna teks hitam pekat agar sangat kontras dan jelas */
+    font-weight: 700;
+    transition: .2s;
+}
+
+.question-number:hover {
+    transform: scale(1.05);
+    background: #e9ecef;
+}
+
+.question-number.active {
+    background: #9d0b03 !important;
+    color: #fff !important;
+}
+
+.question-number.completed {
+    background: #198754;
+    color: #fff;
+}
+
+.question-number.active.completed {
+    background: #9d0b03 !important;
+    color: #fff !important;
+}
+
+.question-number.unanswered {
+    background: #f1f3f5;
+    /* Selaras dengan warna default */
+    color: #212529;
+}
+
+
+/* Warna Kotak Keterangan (Legend) di Sidebar */
+
+.legend.unanswered {
+    background: #f1f3f5;
+    border: 1px solid #ced4da;
+}
+
+
+/* Responsif Mobile */
+
+@media (max-width: 991.98px) {
+    .quiz-body {
+        flex-direction: column;
+    }
+    .quiz-sidebar {
+        width: 100%;
+        position: static;
+        order: 2;
+        /* Pindah ke bawah konten kuis pada tampilan HP */
+    }
+    .quiz-content {
+        order: 1;
+        width: 100%;
+    }
+}
+
+@media(max-width:768px) {
+    .quiz-header {
+        padding: 15px;
+    }
+    .quiz-header-left h3 {
+        font-size: 18px;
+    }
+    .question-card {
+        padding: 20px;
+    }
+    .question-title {
+        font-size: 22px;
+    }
+    .option-text {
+        font-size: 16px;
+    }
+    .question-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}

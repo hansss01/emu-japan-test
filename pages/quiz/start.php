@@ -1,10 +1,6 @@
 <?php
-// Mengambil slug dari query string ?slug=...
-$slug = $_GET['slug'] ?? '';
 
-if (empty($slug)) {
-    die("Error: Slug kuis tidak ditemukan.");
-}
+$slug = $_GET['params'][0] ?? '';
 
 $controller = new QuizController();
 $controller->start($slug);

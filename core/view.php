@@ -6,6 +6,8 @@ class View
     {
         extract($data);
 
+
+
         include template($template . '.php');
     }
 }

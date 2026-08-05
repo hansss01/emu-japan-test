@@ -1,5 +1,5 @@
-<?php 
-$id = $_GET['params'][0] ?? '';
+<?php
+$slug = $params['slug'] ?? null;
 
 $controller = new QuizController();
-$controller->show($id);
+$controller->submit($slug);

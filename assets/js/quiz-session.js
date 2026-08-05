@@ -1,46 +1,101 @@
+/*
+=========================================================
+EMU JAPAN
+Quiz Session CBT
+=========================================================
+*/
+
 document.addEventListener("DOMContentLoaded", () => {
 
+    const cards = document.querySelectorAll(".question-card");
+    const navButtons = document.querySelectorAll(".question-number");
+    const radios = document.querySelectorAll(".answer-radio");
+
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnSubmit = document.getElementById("btn-submit");
+
+    const timerDisplay = document.getElementById("timer-display");
+    const quizForm = document.getElementById("quizForm");
+
+    const totalQuestions = QUIZ_DATA.totalQuestions;
+    const slug = QUIZ_DATA.slug; // Pastikan didefinisikan di view (misal: window.QUIZ_DATA = { totalQuestions: X, slug: '...', attemptId: '...' })
+    const attemptId = QUIZ_DATA.attemptId;
+
+    let current = 0;
+    let isQuizSubmitted = false; // Flag untuk mencegah beacon terkirim saat user submit normal
+
     /*
-    =====================================================
-    ELEMENT
-    =====================================================
+    ========================================================
+    BEACON & EXPIRE HANDLER (Tahap 4)
+    ========================================================
+    */
+    function sendExpireBeacon() {
+        if (isQuizSubmitted) return; // Jangan kirim beacon jika kuis sukses disubmit
+        if (!navigator.sendBeacon) return;
+
+        const expireUrl = `/quiz/${slug}/expire`;
+        const formData = new FormData();
+        formData.append('attempt_id', attemptId);
+        formData.append('is_beacon', '1');
+
+        navigator.sendBeacon(expireUrl, formData);
+    }
+
+    // 1. Event beforeunload (saat user refresh, tutup tab, atau navigasi keluar)
+    window.addEventListener("beforeunload", () => {
+        sendExpireBeacon();
+    });
+
+    // 2. Event visibilitychange (opsional: tangkap saat tab disembunyikan dalam waktu lama)
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === 'hidden') {
+            sendExpireBeacon();
+        }
+    });
+
+    /*
+    =========================================================
+    TIMER
+    =========================================================
     */
 
-    const pages = document.querySelectorAll(".question-page");
+    let seconds = 0;
 
-    const navButtons = document.querySelectorAll(".question-nav");
+    const timerInterval = setInterval(() => {
 
-    const progressBar = document.getElementById("quizProgress");
+        seconds++;
 
-    const questionCounter = document.getElementById("questionCounter");
+        const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+        const s = String(seconds % 60).padStart(2, "0");
 
-    const btnPrev = document.getElementById("btnPrev");
+        timerDisplay.textContent = `${m}:${s}`;
 
-    const btnNext = document.getElementById("btnNext");
+        // Contoh batas waktu maksimal (misal 20 menit = 1200 detik)
+        if (seconds >= 1200) {
+            clearInterval(timerInterval);
+            alert("Waktu kuis telah habis!");
+            sendExpireBeacon();
+            window.location.href = `/quiz/${slug}`;
+        }
 
-    const btnSubmit = document.getElementById("btnSubmitQuiz");
-
-    const timer = document.getElementById("quizTimer");
-
-    let current = 1;
+    }, 1000);
 
     /*
-    =====================================================
+    =========================================================
     SHOW QUESTION
-    =====================================================
+    =========================================================
     */
 
-    function showQuestion(number) {
+    function showQuestion(index) {
 
-        pages.forEach(page => {
+        cards.forEach(card => {
 
-            page.style.display = "none";
+            card.style.display = "none";
 
         });
 
-        document.querySelector(
-            `.question-page[data-question="${number}"]`
-        ).style.display = "block";
+        cards[index].style.display = "block";
 
         navButtons.forEach(btn => {
 
@@ -48,174 +103,270 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-        document.querySelector(
-            `.question-nav[data-target="${number}"]`
-        ).classList.add("active");
+        navButtons[index].classList.add("active");
 
-        current = number;
+        current = index;
 
-        questionCounter.innerHTML =
-            `${current} / ${TOTAL_QUESTION}`;
+        updateButtons();
 
-        progressBar.style.width =
-            `${(current / TOTAL_QUESTION) * 100}%`;
+    }
 
-        btnPrev.disabled =
-            current === 1;
+    /*
+    =========================================================
+    UPDATE BUTTON
+    =========================================================
+    */
 
-        if (current === TOTAL_QUESTION) {
+    function updateButtons() {
 
-            btnNext.style.display = "none";
+        if (btnPrev) {
 
-            btnSubmit.style.display = "block";
+            btnPrev.disabled = current === 0;
 
-        } else {
+        }
 
-            btnNext.style.display = "inline-block";
+        if (btnNext) {
 
-            btnSubmit.style.display = "none";
+            if (current === totalQuestions - 1) {
+
+                btnNext.style.display = "none";
+
+            } else {
+
+                btnNext.style.display = "inline-block";
+
+            }
 
         }
 
     }
 
     /*
-    =====================================================
+    =========================================================
     NEXT
-    =====================================================
+    =========================================================
     */
 
-    btnNext.addEventListener("click", () => {
+    if (btnNext) {
 
-        if (current < TOTAL_QUESTION) {
+        btnNext.addEventListener("click", () => {
 
-            showQuestion(current + 1);
+            if (current < totalQuestions - 1) {
 
-        }
+                showQuestion(current + 1);
 
-    });
+            }
+
+        });
+
+    }
 
     /*
-    =====================================================
+    =========================================================
     PREVIOUS
-    =====================================================
+    =========================================================
     */
 
-    btnPrev.addEventListener("click", () => {
+    if (btnPrev) {
 
-        if (current > 1) {
+        btnPrev.addEventListener("click", () => {
 
-            showQuestion(current - 1);
+            if (current > 0) {
 
-        }
+                showQuestion(current - 1);
+
+            }
+
+        });
+
+    }
+
+    /*
+    =========================================================
+    SIDEBAR CLICK
+    =========================================================
+    */
+
+    navButtons.forEach((button, index) => {
+
+        button.addEventListener("click", () => {
+
+            showQuestion(index);
+
+        });
 
     });
 
     /*
-    =====================================================
-    CLICK NUMBER
-    =====================================================
+    =========================================================
+    PROGRESS
+    =========================================================
     */
 
-    navButtons.forEach(btn => {
+    function updateProgress() {
 
-        btn.addEventListener("click", () => {
+        cards.forEach((card, index) => {
 
-            showQuestion(
-                parseInt(btn.dataset.target)
+            const checked = card.querySelector("input:checked");
+
+            navButtons[index].classList.remove(
+                "completed",
+                "unanswered"
             );
 
-        });
+            if (checked) {
 
-    });
+                navButtons[index].classList.add("completed");
 
-    /*
-    =====================================================
-    ANSWER COLOR
-    =====================================================
-    */
+            } else {
 
-    document.querySelectorAll(".quiz-option input").forEach(input => {
+                navButtons[index].classList.add("unanswered");
 
-        input.addEventListener("change", () => {
-
-            const question =
-                input.closest(".question-page")
-                .dataset.question;
-
-            const nav =
-                document.querySelector(
-                    `.question-nav[data-target="${question}"]`
-                );
-
-            nav.classList.add("answered");
+            }
 
         });
 
-    });
-
-    /*
-    =====================================================
-    TIMER
-    =====================================================
-    */
-
-    let remain = QUIZ_TIME * 60;
-
-    function updateTimer() {
-
-        const minute =
-            Math.floor(remain / 60);
-
-        const second =
-            remain % 60;
-
-        timer.innerHTML =
-            `${String(minute).padStart(2, "0")}:${String(second).padStart(2, "0")}`;
-
-        if (remain <= 0) {
-
-            clearInterval(interval);
-
-            alert("Waktu habis.");
-
-            document.getElementById("quizForm").submit();
-
-        }
-
-        remain--;
+        navButtons[current].classList.add("active");
 
     }
 
-    updateTimer();
-
-    const interval =
-        setInterval(updateTimer, 1000);
-
     /*
-    =====================================================
-    SUBMIT
-    =====================================================
+    =========================================================
+    RADIO CHANGE & AUTO NEXT
+    =========================================================
     */
 
-    btnSubmit.addEventListener("click", () => {
+    radios.forEach(radio => {
 
-        if (!confirm(
-                "Selesaikan quiz sekarang?"
-            )) return;
+        radio.addEventListener("change", () => {
 
-        document.getElementById("quizForm").submit();
+            updateProgress();
+
+            /*
+            ===========================================
+            AUTO NEXT
+            ===========================================
+            */
+
+            if (current < totalQuestions - 1) {
+
+                setTimeout(() => {
+
+                    showQuestion(current + 1);
+
+                }, 250);
+
+            }
+
+        });
 
     });
 
     /*
-    =====================================================
-    INIT
-    =====================================================
+    =========================================================
+    SUBMIT & CUSTOM MODAL HANDLER
+    =========================================================
     */
 
-    btnSubmit.style.display = "none";
+    // Helper function untuk memunculkan modal kustom yang rapi
+    function showCustomConfirm(title, message, callbackOk, callbackCancel, okText = "Ya, Lanjutkan", cancelText = "Batal", isDanger = true) {
+        const modalEl = document.getElementById('quizConfirmModal');
+        const titleEl = document.getElementById('modalConfirmTitle');
+        const msgEl = document.getElementById('modalConfirmMessage');
+        const btnOk = document.getElementById('modalBtnOk');
+        const btnCancel = document.getElementById('modalBtnCancel');
 
-    showQuestion(1);
+        titleEl.textContent = title;
+        msgEl.innerHTML = message.replace(/\n/g, '<br>');
+        btnOk.textContent = okText;
+        btnCancel.textContent = cancelText;
+
+        // Styling tombol utama berdasarkan tipe
+        if (isDanger) {
+            btnOk.className = "btn btn-danger px-4 rounded-pill";
+        } else {
+            btnOk.className = "btn btn-success px-4 rounded-pill";
+        }
+
+        const bootstrapModal = new bootstrap.Modal(modalEl);
+
+        // Hapus event listener lama agar tidak menumpuk
+        const newBtnOk = btnOk.cloneNode(true);
+        const newBtnCancel = btnCancel.cloneNode(true);
+        btnOk.parentNode.replaceChild(newBtnOk, btnOk);
+        btnCancel.parentNode.replaceChild(newBtnCancel, btnCancel);
+
+        newBtnOk.addEventListener('click', () => {
+            bootstrapModal.hide();
+            if (callbackOk) callbackOk();
+        });
+
+        newBtnCancel.addEventListener('click', () => {
+            bootstrapModal.hide();
+            if (callbackCancel) callbackCancel();
+        });
+
+        bootstrapModal.show();
+    }
+
+    if (btnSubmit) {
+        btnSubmit.addEventListener("click", function(e) {
+            e.preventDefault();
+
+            let unanswered = [];
+            cards.forEach((card, index) => {
+                const checked = card.querySelector("input:checked");
+                if (!checked) {
+                    unanswered.push(index);
+                }
+            });
+
+            // Jika masih ada soal yang belum dijawab
+            if (unanswered.length > 0) {
+                const msg = `Masih ada ${unanswered.length} soal yang belum dijawab.\n\nKlik "Ke Soal Kosong" untuk memeriksa, atau abaikan jika ingin tetap mengumpulkan.`;
+
+                showCustomConfirm(
+                    "Peringatan Soal Belum Lengkap",
+                    msg,
+                    () => { showQuestion(unanswered[0]); }, // Callback OK
+                    () => {}, // Callback Cancel
+                    "Ke Soal Kosong",
+                    "Tetap Di Sini",
+                    false // Tombol warna hijau/netral
+                );
+                return;
+            }
+
+            // Konfirmasi akhir sebelum submit
+            showCustomConfirm(
+                "Konfirmasi Penyelesaian Kuis",
+                "Apakah kamu yakin ingin menyelesaikan kuis ini sekarang? Pastikan semua jawaban sudah benar.",
+                () => {
+                    // Aksi saat user menekan Ya
+                    isQuizSubmitted = true;
+                    btnSubmit.disabled = true;
+                    btnSubmit.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Mengirim...';
+
+                    if (quizForm) {
+                        quizForm.submit();
+                    }
+                },
+                () => {}, // Callback Cancel
+                "Ya, Selesaikan",
+                "Batal",
+                true // Tombol warna merah tegas
+            );
+        });
+    }
+
+    /*
+    =========================================================
+    INIT
+    =========================================================
+    */
+
+    updateProgress();
+
+    showQuestion(0);
 
 });

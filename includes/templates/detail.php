@@ -31,7 +31,3 @@ include __DIR__ . '/detail/hero.php';
 include __DIR__ . '/detail/navigation.php';
 
 include __DIR__ . '/detail/related.php';
-
-$content = ob_get_clean();
-
-include template('base.php');

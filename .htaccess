@@ -1,7 +1,10 @@
 RewriteEngine On
-
 RewriteBase /emu-japan/
 
+# Jangan ubah URL jika yang diminta adalah file atau folder yang benar-benar ada di dalam assets/
+RewriteRule ^assets/(.*)$ assets/$1 [L]
+
+# Aturan umum MVC untuk file/folder fisik lainnya
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 

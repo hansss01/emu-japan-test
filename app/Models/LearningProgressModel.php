@@ -205,4 +205,27 @@ class LearningProgressModel extends Model
         $stmt->bind_param("is", $userId, $module);
         return $stmt->execute();
     }
+    /**
+ * Reset progress berdasarkan daftar ID item
+ */
+public function resetByItemIds(int $userId, string $module, array $itemIds): bool
+{
+    if (empty($itemIds)) {
+        return true;
+    }
+
+    // Buat placeholder (?,?,?) sesuai jumlah ID di array
+    $placeholders = implode(',', array_fill(0, count($itemIds), '?'));
+    $types = 'is' . str_repeat('i', count($itemIds));
+
+    $stmt = $this->db->prepare("
+        DELETE FROM user_learning_progress 
+        WHERE user_id = ? AND module = ? AND item_id IN ($placeholders)
+    ");
+
+    $params = array_merge([$userId, $module], $itemIds);
+    $stmt->bind_param($types, ...$params);
+
+    return $stmt->execute();
+}
 }

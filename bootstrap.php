@@ -19,7 +19,7 @@ require_once ROOT_PATH . '/config/functions.php';
 spl_autoload_register(function ($class) {
 
     $folders = [
-
+        ROOT_PATH . '/core',
         ROOT_PATH . '/core/',
         ROOT_PATH . '/app/Controllers/',
         ROOT_PATH . '/app/Models/',

@@ -2,10 +2,10 @@
 /**
  * ============================================================
  * EMU Japan Web
- * File        : functions.php
- * Deskripsi   : Global Helper Functions
- * Author      : Raihan
- * Version     : 1.0.0
+ * File         : functions.php
+ * Deskripsi    : Global Helper Functions
+ * Author       : Raihan
+ * Version      : 1.0.0
  * ============================================================
  */
 
@@ -169,8 +169,6 @@ function url(string $path = ''): string
  * Load Model
  * ==================================================
  */
-
- 
 function model(string $name)
 {
     $baseModel = ROOT_PATH . '/app/Models/Model.php';
@@ -178,13 +176,6 @@ function model(string $name)
 
     if (!file_exists($baseModel)) {
         die("Base Model tidak ditemukan.");
-    }
-    if (!file_exists($modelFile)) {
-
-        echo $modelFile;
-    
-        die();
-    
     }
     if (!file_exists($modelFile)) {
         die("Model '{$name}' tidak ditemukan.");
@@ -198,20 +189,15 @@ function model(string $name)
 
 
 function renderBreadcrumb() {
-    // Ambil path URL saat ini (misal: /emu-japan/dashboard/quiz)
     $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
     
-    // Potong folder utama project jika diletakkan di localhost/subdir
-    // Ganti 'emu-japan' jika nama folder project-mu berbeda
     $projectDir = '/emu-japan';
     if (strpos($uri, $projectDir) === 0) {
         $uri = substr($uri, strlen($projectDir));
     }
 
-    // Pecah path menjadi array berdasarkan karakter '/'
     $segments = array_filter(explode('/', $uri));
     
-    // Jika berada di halaman root utama/dashboard dasar, buat breadcrumb default
     if (empty($segments) || (count($segments) === 1 && current($segments) === 'index.php')) {
         echo '
         <nav aria-label="breadcrumb" class="custom-breadcrumb-wrapper">
@@ -230,7 +216,6 @@ function renderBreadcrumb() {
     echo '<div class="container">';
     echo '<ol class="breadcrumb mb-0">';
     
-    // Selalu mulai breadcrumb dengan link ke Dashboard / Home
     echo '<li class="breadcrumb-item"><a href="' . BASE_URL . '"><i class="bi bi-grid-1x2-fill me-1"></i> Dashboard</a></li>';
 
     $currentPath = '';
@@ -238,18 +223,14 @@ function renderBreadcrumb() {
     $totalSegments = count($segments);
 
     foreach ($segments as $segment) {
-        // Hilangkan ekstensi .php jika ada di URL untuk mempercantik nama
         $cleanSegment = str_replace('.php', '', $segment);
-        // Ubah tanda hubung (-) atau (_) menjadi spasi dan jadikan huruf kapital di awal kata
         $displayName = ucwords(str_replace(['-', '_'], ' ', $cleanSegment));
         
         $currentPath .= '/' . $segment;
 
         if ($i === $totalSegments) {
-            // Segment terakhir adalah halaman aktif saat ini (tidak bisa di-klik)
             echo '<li class="breadcrumb-item active" aria-current="page">' . $displayName . '</li>';
         } else {
-            // Segment tengah yang mengarah ke level sebelumnya (bisa di-klik)
             echo '<li class="breadcrumb-item"><a href="' . BASE_URL . trim($currentPath, '/') . '">' . $displayName . '</a></li>';
         }
         $i++;
@@ -258,12 +239,13 @@ function renderBreadcrumb() {
     echo '</ol>';
     echo '</div>';
     echo '</nav>';
-}/*
+}
+
+/*
 |--------------------------------------------------------------------------
 | Score Badge Helper
 |--------------------------------------------------------------------------
 */
-
 function scoreBadgeClass(int $score): string
 {
     if ($score >= 100) {
@@ -283,4 +265,13 @@ function scoreBadgeClass(int $score): string
     }
 
     return 'score-red';
+}
+
+/**
+ * Base Path Helper
+ */
+if (!function_exists('base_path')) {
+    function base_path($path = '') {
+        return ROOT_PATH . '/' . ltrim($path, '/');
+    }
 }

@@ -67,7 +67,15 @@ class Router
                 // Hapus elemen pertama karena itu berisi full match string
                 array_shift($matches);
 
-                // Simpan parameter ke superglobal $_GET
+                // Ekstrak nama kunci dari route asli (misal: {slug}, {attemptId})
+                preg_match_all('/\{([a-zA-Z0-9_]+)\}/', $route, $keys);
+
+                $params = [];
+                foreach ($keys[1] as $i => $key) {
+                    $params[$key] = $matches[$i] ?? null;
+                }
+
+                // Masukkan ke superglobal $_GET untuk kompatibilitas jika dibutuhkan
                 $_GET['params'] = $matches;
 
                 $fullPath = ROOT_PATH . '/' . $file;

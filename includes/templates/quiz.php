@@ -14,7 +14,7 @@ ob_start();
 <div class="container py-4">
 
     <!-- ========================================================= -->
-    <!-- HERO (Seragam dengan Tampilan Materi) -->
+    <!-- HERO (Progres Belajar & Detail Progress Collapse) -->
     <!-- ========================================================= -->
     <div class="quiz-hero-progress mb-4 p-4 rounded-4 shadow-sm bg-white border">
         <div class="d-flex justify-content-between align-items-center mb-2 w-100">
@@ -51,35 +51,49 @@ ob_start();
             
             <div class="collapse mt-3" id="progressSummary">
                 <div class="card card-body border-0 bg-light-subtle rounded-4 p-3">
-                    <?php foreach($levels as $level): ?>
-                        <?php foreach($level['categories'] as $category): ?>
-                            <div class="summary-item py-2">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <strong class="text-dark small"><?= e($category['name']) ?></strong>
-                                    <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-2 py-1 small fw-semibold">
-                                        <?= $category['progress'] ?>%
-                                    </span>
-                                </div>
-                                <div class="progress" style="height: 6px; border-radius: 6px;">
-                                    <div class="progress-bar bg-danger" style="width:<?= $category['progress'] ?>%"></div>
-                                </div>
-                                <div class="small text-muted mt-2 d-flex flex-wrap gap-2">
-                                    <span><?= $category['completed_quiz'] ?> / <?= $category['total_quiz'] ?> Quiz</span>
-                                    <span>•</span>
-                                    <span>Nilai Rata-rata: <strong><?= $category['average_score'] ?></strong></span>
-                                    <span>•</span>
-                                    <span>Total Skor: <strong><?= $category['total_score'] ?></strong> / <?= $category['total_quiz'] * 100 ?></span>
-                                </div>
-                            </div>
+                    <?php if (!empty($levels)): ?>
+                        <?php foreach($levels as $level): ?>
+                            <?php if (!empty($level['categories'])): ?>
+                                <?php foreach($level['categories'] as $category): ?>
+                                    <?php 
+                                        $catProgress     = $category['progress'] ?? 0;
+                                        $completedCount  = $category['completed_quiz'] ?? 0;
+                                        $totalQuizCount  = $category['total_quiz'] ?? 0;
+                                        $avgScore        = $category['average_score'] ?? 0;
+                                        $totScore        = $category['total_score'] ?? 0;
+                                        $maxScore        = $totalQuizCount * 100;
+                                    ?>
+                                    <div class="summary-item py-2">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <strong class="text-dark small"><?= e($category['name']) ?></strong>
+                                            <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-2 py-1 small fw-semibold">
+                                                <?= $catProgress ?>%
+                                            </span>
+                                        </div>
+                                        <div class="progress" style="height: 6px; border-radius: 6px;">
+                                            <div class="progress-bar bg-danger" style="width: <?= $catProgress ?>%"></div>
+                                        </div>
+                                        <div class="small text-muted mt-2 d-flex flex-wrap gap-2">
+                                            <span><?= $completedCount ?> / <?= $totalQuizCount ?> Quiz</span>
+                                            <span>•</span>
+                                            <span>Nilai Rata-rata: <strong><?= $avgScore ?></strong></span>
+                                            <span>•</span>
+                                            <span>Total Skor: <strong><?= $totScore ?></strong> / <?= $maxScore ?></span>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
                         <?php endforeach; ?>
-                    <?php endforeach; ?>
+                    <?php else: ?>
+                        <p class="text-muted small mb-0 text-center">Belum ada data kategori quiz.</p>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- FILTER FORM (Seragam & Clean Grid) -->
+    <!-- FILTER FORM -->
     <!-- ========================================================= -->
     <form id="filterForm" method="GET" class="quiz-filter mb-4 p-3 p-md-4 bg-white rounded-4 border shadow-sm">
         <div class="row g-3">
@@ -87,11 +101,13 @@ ob_start();
             <div class="col-lg-5 col-md-5">
                 <select id="filterLevel" name="level" class="form-select rounded-pill">
                     <option value="">Semua Level</option>
-                    <?php foreach($levels as $level): ?>
-                        <option value="<?= $level['id'] ?>" <?= ($selectedLevel == $level['id']) ? 'selected' : '' ?>>
-                            <?= e($level['name']) ?>
-                        </option>
-                    <?php endforeach; ?>
+                    <?php if (!empty($levels)): ?>
+                        <?php foreach($levels as $level): ?>
+                            <option value="<?= $level['id'] ?>" <?= ($selectedLevel == $level['id']) ? 'selected' : '' ?>>
+                                <?= e($level['name']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
                 </select>
             </div>
 
@@ -116,8 +132,11 @@ ob_start();
         </div>
     </form>
 
-    <!-- List Quiz Section -->
-    <?php include template('quiz-list.php'); ?>
+    <!-- List Quiz Section (Menggunakan $filteredLevels agar filter level N5-N1 berfungsi sempurna) -->
+    <?php 
+        $levels = $filteredLevels ?? $levels;
+        include template('quiz-list.php'); 
+    ?>
 
 </div>
 
@@ -127,6 +146,3 @@ ob_start();
 </script>
 <script src="<?= asset('js/quiz.js') ?>"></script>
 
-<?php
-$content = ob_get_clean();
-include template('base.php');

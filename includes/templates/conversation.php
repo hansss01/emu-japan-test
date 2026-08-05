@@ -58,8 +58,3 @@ ob_start();
 </div>
 
 <script src="<?= asset('js/conversation.js') ?>"></script>
-
-<?php
-$content = ob_get_clean();
-include template('base.php');
-?>

@@ -9,7 +9,7 @@ $resetUrl = $resetUrl ?? url('flashcard/reset-progress?level=' . ($selectedLevel
 <!-- Panggil CSS Eksternal Flashcard -->
 <link rel="stylesheet" href="<?= asset('css/templates/flashcard.css') ?>">
 
-<div class="container py-4" style="max-width: 800px;" id="flashcard-container">
+<div class="container-xl py-4" id="flashcard-container">
 
     <!-- Header & Progress Statistik Terintegrasi -->
     <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
@@ -96,7 +96,3 @@ function confirmResetProgress(targetUrl, level) {
 <!-- Panggil JavaScript Eksternal Flashcard -->
 <script src="<?= asset('js/flashcard.js') ?>"></script>
 
-<?php
-$content = ob_get_clean();
-include template('base.php');
-?>

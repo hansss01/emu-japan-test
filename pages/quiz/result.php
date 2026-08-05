@@ -1,5 +1,8 @@
-<?php 
-$id = $_GET['params'][0] ?? '';
+<?php
 
 $controller = new QuizController();
-$controller->result($id);
+
+$controller->result(
+    $params['slug'],
+    $params['attemptId']
+);
